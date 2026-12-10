@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-12-10",
+  "note": {
+    "en": "Candidate repositories only. Raw file counts include variants and overlap with existing research; no templates have been imported or validated in this application.",
+    "zh-CN": "仅为候选来源。原始文件数包含变体及原研究库已有内容；尚未在本应用导入或验证模板。"
+  },
+  "sources": [
+    {
+      "id": "easy-email-templates",
+      "url": "https://github.com/Easy-Email-Pro/email-templates",
+      "observed_tree_sha": "7b4b97ad8d7e42835a1ab68371a925e57c7d38e2",
+      "observed_html_files": 50,
+      "observed_mjml_files": 50,
+      "status": "candidate",
+      "license_review": {
+        "en": "README declares MIT; no standalone license file was observed in the inspected tree. Verify applicable notices and assets before importing.",
+        "zh-CN": "README 声明 MIT，已检查目录中未发现独立许可文件。导入前核实适用声明与素材使用范围。"
+      }
+    },
+    {
+      "id": "colorlib-email-templates",
+      "url": "https://github.com/ColorlibHQ/email-templates",
+      "observed_tree_sha": "3018557fe943fb1c3e3367aa52d39b2fca44f725",
+      "observed_html_files": 29,
+      "observed_mjml_files": 29,
+      "status": "candidate",
+      "license_file": "LICENSE-MIT",
+      "license_review": {
+        "en": "MIT file observed; inspect exact source notices and asset scope when importing. Some files already exist in the research archive; deduplicate.",
+        "zh-CN": "已发现 MIT 许可文件，导入时检查对应源码声明及素材范围。部分文件已在原研究库中，需去重。"
+      }
+    },
+    {
+      "id": "mailteorite-email-templates",
+      "url": "https://github.com/Mailteorite/mjml-email-templates",
+      "observed_tree_sha": "79d0e3a132c9fc901444d183801dc9a3c77da94e",
+      "observed_html_files": 14,
+      "observed_mjml_files": 14,
+      "status": "candidate",
+      "license_file": "LICENSE",
+      "license_review": {
+        "en": "MIT license declared and license file observed; inspect source notices and asset scope before importing.",
+        "zh-CN": "来源声明 MIT 且存在许可文件；导入前检查源码声明及素材范围。"
+      }
+    }
+  ]
+}

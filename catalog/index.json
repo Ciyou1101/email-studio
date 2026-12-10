@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-10",
+  "phase": "planning",
+  "first_release_target": {"minimum": 40, "maximum": 60},
+  "counts": {"imported": 0, "editable_verified": 0, "export_verified": 0, "inbox_verified": 0},
+  "templates": []
+}

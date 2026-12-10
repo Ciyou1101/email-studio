@@ -1,0 +1,22 @@
+# Dependencies and build output
+node_modules/
+.next/
+dist/
+build/
+coverage/
+__pycache__/
+*.pyc
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Private runtime data
+local-data/
+uploads/
+exports/
+*.log
+.DS_Store
