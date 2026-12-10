@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { normalizeBrief,recommendTemplates,rulePlan,validatePlan,assertScopedOperations } from '../src/assistant-core.mjs';
 import { requestFor,callModel,configuration,assistantMiddleware } from '../server/assistant.mjs';
-import { extractBrand,publicAddress,readPublicSite } from '../server/site.mjs';
+import { extractBrand,publicAddress,readPublicSite,pinnedLookup } from '../server/site.mjs';
 import { createServer } from 'node:http';
 const brief=normalizeBrief({brand:'Demo Beauty',facts:'A cleanser with no added fragrance.\nUSD 19. Offer ends 2026-12-20.',purpose:'welcome',language:'en'});
 const slots=[{id:'a',role:'heading',sample:'A sample headline'},{id:'b',role:'body',sample:'Sale 80% for everyone'},{id:'c',role:'body',sample:'A sample paragraph'},{id:'d',role:'cta',sample:'Shop now'},{id:'e',role:'unsubscribe',sample:'Unsubscribe'}];
@@ -50,4 +50,10 @@ test('local middleware exposes no key and rejects cross-origin requests and over
 test('JSON-LD brand identity is retained while unrelated review and icon colors stay unconfirmed',()=>{
  const source='<title>Brand | Home</title><script type="application/ld+json">{"@graph":[{"@type":"Organization","name":"Brand","logo":"https://cdn.example/brand.svg"}]}</script><style>.review{color:#676986}.icon{fill:#ff6600}</style>';
  const p=extractBrand(source,'https://brand.example/');assert.equal(p.brand,'Brand');assert.equal(p.logo,'https://cdn.example/brand.svg');assert.equal(p.accent,'');assert.equal(p.hero,'');assert(p.evidence.missing.includes('accent'));
+});
+
+test('pinned website DNS lookup supports both Node address callback modes',()=>{
+ const addresses=[{address:'8.8.8.8',family:4},{address:'2001:4860:4860::8888',family:6}];const lookup=pinnedLookup(addresses);
+ lookup('brand.example',{all:true},(error,result)=>{assert.equal(error,null);assert.deepEqual(result,addresses);});
+ lookup('brand.example',{},(error,address,family)=>{assert.equal(error,null);assert.equal(address,'8.8.8.8');assert.equal(family,4);});
 });

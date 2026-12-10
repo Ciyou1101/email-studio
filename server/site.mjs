@@ -9,15 +9,15 @@ export function publicAddress(ip){
   // Only ordinary globally routed IPv6; mapped/translated/local/multicast forms are excluded.
   return isIP(ip)===6 && /^[23][0-9a-f]{3}:/i.test(ip) && !/^2001:(?:0:|db8:)/i.test(ip);
 }
+export function pinnedLookup(addresses){return(_hostname,options,callback)=>{if(options?.all)callback(null,addresses);else callback(null,addresses[0].address,addresses[0].family);};}
 export async function readPublicSite(value,redirects=0){
   const url=new URL(value);
   if(url.protocol!=='https:'||url.username||url.password||url.port&&url.port!=='443'||redirects>3)throw Error('https_public_website_required');
   const hostname=url.hostname.replace(/^\[|\]$/g,'');
   let addresses;try{addresses=isIP(hostname)?[{address:hostname,family:isIP(hostname)}]:await Promise.race([lookup(hostname,{all:true}),new Promise((_,reject)=>{const timer=setTimeout(()=>reject(Error('website_dns_timeout')),5000);timer.unref();})]);}catch{throw Error('website_dns_failed');}
   if(!addresses.length||addresses.some(a=>!publicAddress(a.address)))throw Error('public_website_required');
-  const first=addresses[0];
   const response=await new Promise((resolve,reject)=>{
-    const req=https.get(url,{headers:{'User-Agent':'Mozilla/5.0 (compatible; EmailStudio-BrandReader/0.2)','Accept':'text/html'},lookup:(_h,_o,cb)=>cb(null,first.address,first.family),timeout:12000},res=>{
+    const req=https.get(url,{headers:{'User-Agent':'Mozilla/5.0 (compatible; EmailStudio-BrandReader/0.2)','Accept':'text/html'},lookup:pinnedLookup(addresses),timeout:12000},res=>{
       if(res.statusCode>=300&&res.statusCode<400){res.resume();resolve({redirect:new URL(res.headers.location||'',url).href});return;}
       if(res.statusCode!==200||!String(res.headers['content-type']).includes('text/html')){res.resume();reject(Error([401,403,429].includes(res.statusCode)?'website_access_denied':'website_not_readable'));return;}
       let size=0;const chunks=[];res.on('data',b=>{size+=b.length;if(size>1000000){req.destroy(Error('website_too_large'));return;}chunks.push(b);});res.on('end',()=>resolve({html:Buffer.concat(chunks).toString('utf8'),url:url.href}));res.on('error',reject);
