@@ -55,6 +55,8 @@ specs = [
     ('mt-04', 'mailteorite/html/reengagement/02-anniversary-milestone.html', 'Made possible together', '品牌周年与感谢', 'lifecycle', 'coffee', '#9b642a', 'Community / Brand', '社区／品牌', 'Milestone celebration and impact story', '周年庆祝与成果叙事', 'html/reengagement/02-anniversary-milestone.html'),
 ]
 
+specs += json.loads((ROOT / "catalog/import-specs.json").read_text())
+previous = {x["id"]:x for x in json.loads((ROOT/"catalog/index.json").read_text())["templates"]}
 entries = []
 for ident, relative, en, zh, purpose, image, color, industry_en, industry_zh, structure_en, structure_zh, upstream_path in specs:
     source_path = PUBLIC / 'templates' / relative
@@ -106,22 +108,29 @@ for ident, relative, en, zh, purpose, image, color, industry_en, industry_zh, st
     source = 'colorlib' if ident.startswith('cl') else 'mailteorite'
     license_text = (PUBLIC / 'templates' / source / ('LICENSE-MIT' if source == 'colorlib' else 'LICENSE')).read_text()
     adapted = adapted.replace('<body', '<!-- Source-backed demonstration adaptation. All copy is sample content.\n' + license_text + '\n-->\n<body', 1)
-    dest = source_path.parent / 'adapted.html'
+    dest = source_path.parent / ('adapted.html' if ident in {'mt-01','mt-02','mt-03','mt-04'} or ident.startswith('cl') else source_path.stem + '.adapted.html')
     dest.write_text(adapted)
     repo = 'ColorlibHQ/email-templates' if source == 'colorlib' else 'Mailteorite/mjml-email-templates'
     commit = CL if source == 'colorlib' else MT
     entries.append({
         'id': ident, 'title': {'en': en, 'zh-CN': zh}, 'purpose': purpose,
         'industry': {'en': industry_en, 'zh-CN': industry_zh}, 'layout': {'en': structure_en, 'zh-CN': structure_zh},
-        'accent': color, 'cover': '/assets/' + image + '.jpg',
+        'photo_count': len([im for im in doc.xpath('//img') if '/assets/mark.png' not in im.get('src','')]), 'has_hero_background': bool(doc.xpath('//*[@background]')), 'content_slots': len([t for t in doc.body.itertext() if t.strip()]), 'accent': color, 'cover': '/assets/' + image + '.jpg',
         'source_html': '/' + str(source_path.relative_to(PUBLIC)), 'html': '/' + str(dest.relative_to(PUBLIC)),
         'source': {'repository': repo, 'commit': commit, 'path': upstream_path, 'url': f'https://github.com/{repo}/blob/{commit}/{upstream_path}', 'sha256': hashlib.sha256(raw_bytes).hexdigest(), 'git_blob_sha': hashlib.sha1(b'blob '+str(len(raw_bytes)).encode()+b'\0'+raw_bytes).hexdigest(), 'license': 'MIT', 'license_path': '/templates/' + source + '/' + ('LICENSE-MIT' if source == 'colorlib' else 'LICENSE')},
-        'is_demo': True, 'stage': 'imported',
+        'adapted_sha256': hashlib.sha256(dest.read_bytes()).hexdigest(), 'is_demo': True, 'stage': 'imported',
         'adaptation': {'en': 'Original source retained. External images replaced with credited demonstration photography; sample marks replace source logos. Original structure and sample copy retained for editing trials; links use explicit placeholders. Review all facts and replace sample content before use.', 'zh-CN': '保留原始源码；外部图片替换为有来源记录的示意照片，标识替换为示意图。保留原结构及示例文案用于编辑验证，链接使用明确占位。使用前需核对事实并替换示例内容。'},
         'validation': {'source': 'passed', 'license': 'passed', 'visual_review': 'not_started', 'editable': 'not_started', 'export': 'not_started', 'inbox': 'not_started'},
     })
 
+for item in entries:
+    old=previous.get(item['id'])
+    if old and old['source']['sha256']==item['source']['sha256'] and old.get('adapted_sha256')==item['adapted_sha256']:
+        item['validation']=old['validation'];item['stage']=old['stage']
+
 catalog = {'schema_version': 1, 'updated_at': '2026-12-10', 'phase': 'editing_trial', 'first_release_target': {'minimum': 40, 'maximum': 60}, 'counts': {'imported': len(entries), 'editable_verified': 0, 'export_verified': 0, 'inbox_verified': 0}, 'templates': entries}
+for key,stage in [('editable_verified','editable'),('export_verified','export'),('inbox_verified','inbox')]:
+    catalog['counts'][key]=sum(x['validation'][stage]=='passed' for x in entries)
 (ROOT / 'catalog' / 'index.json').write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + '\n')
 (PUBLIC / 'catalog.json').write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + '\n')
 print(json.dumps({'imported': len(entries), 'photos': len(credits), 'inbox_tested': False}))

@@ -16,12 +16,12 @@
 
 GrapesJS was chosen for the HTML-source editing trial because it exposes DOM components, style controls, project serialization, undo and table-oriented newsletter blocks. MJML-only editors remain candidates for sources with MJML, but were not adopted in this batch: automatic conversion of arbitrary compiled HTML back to their document models is not assumed.
 
-This is a working trial rather than a comparative benchmark proving the best editor. Full source fidelity and Outlook behavior are not established by import success. The 12 sources have different structures and are checked individually; demonstration photographs are credited stock assets and are not presented as actual brand products. Original source code stays byte-identical in the repository.
+This is a working trial rather than a comparative benchmark proving the best editor. Full source fidelity and Outlook behavior are not established by import success. The 40 sources have different structures and are checked individually; demonstration photographs are credited stock assets and are not presented as actual brand products. Original source code stays byte-identical in the repository.
 
-The current AI panel is a truthful placeholder. A future server integration must use revision-checked, selection-scoped operations. The tested stale-revision helper is preparatory infrastructure, not evidence of a working model integration. No model calls or API-key collection happen in this build.
+The local service now implements optional model requests for compact-slot first drafts and revision-checked selection changes. Credentials stay server-side. Model transport and UI behavior are tested using fixtures; a live provider has not been exercised. The standalone file supports rules-based generation without a model. See [assistant workflow](assistant-workflow.md) for configuration and limits.
 
 ## Validation boundaries
 
 Run the source identity/catalog check, core unit tests, TypeScript/production build and browser workflow. Browser testing covers actual manual editing, drag reorder, undo/redo, snapshot restoration, reload persistence, backup import, downloads, and per-template editor import/export. Device viewport and overflow are measured separately. Screenshots are browser evidence, not actual inbox results. Consult the JSON reports for exact results and limitations.
 
-The source gallery remains an editing trial with 12 entries. Visual review, editability, export, mobile layout, platform import and actual inbox validation remain independent. Further template collection progresses toward 40–60 distinct designs.
+The source gallery remains an editing trial with 40 entries. Visual review, editability, export, mobile layout, platform import and actual inbox validation remain independent. The library now reaches the lower end of the 40–60 source-import target; this count does not establish visual approval or inbox compatibility.

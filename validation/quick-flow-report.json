@@ -1,0 +1,17 @@
+{
+  "renderer": "Chromium / Playwright",
+  "date": "2026-12-10",
+  "checks": [
+    {
+      "name": "three-field brief creates a complete localized draft and saves reusable brand details",
+      "status": "passed"
+    },
+    {
+      "name": "AI interface uses compact slots, scopes changes, protects newer edits and restores a pre-AI version (mock model)",
+      "status": "passed"
+    }
+  ],
+  "renders": [],
+  "pageErrors": [],
+  "actualInboxTested": false
+}

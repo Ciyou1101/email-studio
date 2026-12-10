@@ -1,6 +1,6 @@
 {
   "name": "email-studio",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,7 +10,8 @@
     "test": "node --test tests/*.test.mjs",
     "test:browser": "node tests/browser.mjs",
     "catalog:check": "python scripts/check_catalog.py",
-    "build:standalone": "npm run build && node scripts/build_standalone.mjs"
+    "build:standalone": "npm run build && node scripts/build_standalone.mjs",
+    "test:standalone": "node tests/standalone.mjs"
   },
   "dependencies": {
     "csso": "^5.0.5",
@@ -20,7 +21,8 @@
     "juice": "^12.2.8",
     "lucide-react": "^1.89.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "cheerio": "^1.2.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",

@@ -17,15 +17,16 @@ try{
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
   const catalog=JSON.parse(await readFile('catalog/index.json','utf8'));
   await page.goto(origin);await page.locator('.template-card').first().waitFor();
-  await record('12 complete templates appear in the bilingual searchable gallery',async()=>{
-    await expect(page.locator('.template-card')).toHaveCount(12);
+  if(!process.env.FLOW_ONLY){
+  await record('complete source-backed templates appear in the bilingual searchable gallery',async()=>{
+    await expect(page.locator('.template-card')).toHaveCount(catalog.templates.length);
     await page.getByRole('button',{name:'English',exact:true}).click();
     await expect(page.getByRole('button',{name:'All templates',exact:true})).toBeVisible();
-    await page.getByRole('button',{name:'Newsletter',exact:true}).click();await expect(page.locator('.template-card')).toHaveCount(3);
+    await page.getByRole('button',{name:'Newsletter',exact:true}).click();await expect(page.locator('.template-card')).toHaveCount(catalog.templates.filter(t=>t.purpose==='newsletter').length);
     await page.getByRole('button',{name:'简体中文',exact:true}).click();
     await page.getByRole('button',{name:'全部模板',exact:true}).click();
-    await page.getByRole('textbox',{name:'搜索模板、布局或行业…'}).fill('旅游');await expect(page.locator('.template-card')).toHaveCount(1);
-    await page.getByRole('textbox',{name:'搜索模板、布局或行业…'}).fill('新用户欢迎邮件');await expect(page.locator('.template-card')).toHaveCount(1);
+    await page.getByRole('textbox',{name:'搜索模板、布局或行业…'}).fill('旅游');await expect(page.locator('.template-card')).toHaveCount(catalog.templates.filter(t=>JSON.stringify([t.industry,t.layout]).includes('旅游')).length);
+    await page.getByRole('textbox',{name:'搜索模板、布局或行业…'}).fill('新用户欢迎邮件');await expect(page.locator('.template-card')).toHaveCount(catalog.templates.filter(t=>t.purpose==='welcome').length);
     await page.getByRole('textbox',{name:'搜索模板、布局或行业…'}).fill('');
     await page.screenshot({path:'validation/library.png',fullPage:true});
   });
@@ -118,8 +119,79 @@ try{
     await page.getByRole('button',{name:'返回模板库',exact:true}).click();
   });
 
+
+  }
+  await record('three-field brief creates a complete localized draft and saves reusable brand details',async()=>{
+    await page.getByRole('button',{name:'新建邮件',exact:true}).first().click();
+    const dialog=page.getByRole('dialog',{name:'新建邮件',exact:true});
+    await dialog.getByRole('textbox',{name:'品牌名称',exact:true}).fill('Atelier Demo');
+    await dialog.getByRole('textbox',{name:'活动内容',exact:true}).fill('低刺激潔面產品，不添加香精。\n首款潔面乳 USD 19，提供產品詳情與使用方法。');
+    await expect(dialog.locator('.recommend-card')).toHaveCount(3);
+    await expect(dialog.getByText('规则填稿模式',{exact:true})).toBeVisible();
+    await page.screenshot({path:'validation/quick-start.png',fullPage:true});
+    await dialog.getByRole('button',{name:'生成完整初稿',exact:true}).click();
+    await page.waitForFunction(()=>document.querySelectorAll('.layer-item').length>0);
+    const frame=page.frameLocator('iframe.gjs-frame');
+    await expect(frame.getByText('低刺激潔面產品，不添加香精。',{exact:true})).toBeVisible();
+    await expect(frame.getByText('首款潔面乳 USD 19，提供產品詳情與使用方法。',{exact:true})).toBeVisible();
+    await expect(page.getByText('规则草稿 · 待核对',{exact:true})).toBeVisible();
+    const body=await frame.locator('body').innerText();expect(body).not.toContain('Donation');
+    expect(await frame.locator('img').count()).toBe(0);expect(await frame.locator('.step-num').count()).toBe(0);
+    expect(await frame.getByText('Atelier Demo',{exact:true}).count()).toBeGreaterThan(0);
+    await page.screenshot({path:'validation/generated-draft.png',fullPage:true});
+    await page.getByRole('button',{name:'导出',exact:true}).click();
+    const wait=page.waitForEvent('download');await page.getByRole('button',{name:'下载 HTML',exact:true}).click();
+    const html=await readFile(await(await wait).path(),'utf8');expect(html).toContain('USD 19');expect(html).toContain('lang="zh-TW"');expect(html).toContain('{{primary_cta_url}}');
+    await page.getByRole('button',{name:'关闭',exact:true}).click();await page.getByRole('button',{name:'返回模板库',exact:true}).click();
+    await page.getByRole('button',{name:'新建邮件',exact:true}).first().click();
+    const next=page.getByRole('dialog',{name:'新建邮件',exact:true});
+    await next.getByRole('combobox',{name:'选择已保存品牌',exact:true}).selectOption({label:'Atelier Demo'});
+    await expect(next.getByRole('textbox',{name:'品牌名称',exact:true})).toHaveValue('Atelier Demo');
+    await expect(next.getByRole('textbox',{name:'活动内容',exact:true})).toHaveValue('');
+    await next.getByRole('button',{name:'关闭',exact:true}).click();
+  });
+  await record('AI interface uses compact slots, scopes changes, protects newer edits and restores a pre-AI version (mock model)',async()=>{
+    let draftRequest,refineRequest;
+    await page.route('**/api/status',route=>route.fulfill({json:{configured:true,model:'mock-only',websiteReader:true}}));
+    await page.route('**/api/draft',async route=>{
+      draftRequest=route.request().postDataJSON();
+      const {rulePlan}=await import('../src/assistant-core.mjs');const plan=rulePlan(draftRequest.brief,draftRequest.slots);
+      const main=plan.slots.find(x=>draftRequest.slots.find(s=>s.id===x.id)?.role==='heading');if(main)main.text='A model-assisted welcome';
+      await route.fulfill({json:{plan,usage:{prompt_tokens:700,completion_tokens:260},inputCharacters:JSON.stringify(draftRequest).length,cached:false}});
+    });
+    await page.route('**/api/refine',async route=>{
+      refineRequest=route.request().postDataJSON();const node=refineRequest.nodes.find(n=>n.textEditable);
+      await route.fulfill({json:{operations:[{id:node.id,kind:'text',property:'',value:'A more focused welcome'}],usage:{prompt_tokens:210,completion_tokens:60},cached:false}});
+    });
+    await page.getByRole('button',{name:'新建邮件',exact:true}).first().click();
+    const dialog=page.getByRole('dialog',{name:'新建邮件',exact:true});
+    await dialog.getByRole('textbox',{name:'品牌名称',exact:true}).fill('Different Brand');
+    await dialog.getByRole('textbox',{name:'活动内容',exact:true}).fill('Discover our new service.\nAn introduction to the product.');
+    await dialog.locator('details').evaluate(el=>{el.open=true;});await dialog.getByRole('textbox',{name:'Logo URL',exact:true}).fill('/assets/mark.png');
+    await expect(dialog.getByText('AI 文案＋源码排版',{exact:true})).toBeVisible();
+    await dialog.getByRole('button',{name:'生成完整初稿',exact:true}).click();await page.waitForFunction(()=>document.querySelectorAll('.layer-item').length>0);
+    const frame=page.frameLocator('iframe.gjs-frame');
+    const heading=frame.getByText('A model-assisted welcome',{exact:true});await expect(heading).toBeVisible();
+    await expect(frame.getByRole('img',{name:'Different Brand',exact:true})).toBeVisible();
+    expect(draftRequest.brief.logo).toBe('');expect(draftRequest.slots.length).toBeGreaterThan(3);expect(JSON.stringify(draftRequest)).not.toContain('<table');
+    await heading.click();await page.getByRole('button',{name:'AI 助手',exact:true}).click();
+    await page.getByRole('textbox',{name:'修改要求',exact:true}).fill('Make this heading more direct.');
+    await page.getByRole('button',{name:'生成修改建议',exact:true}).click();await expect(page.locator('.ai-proposal')).toBeVisible();
+    expect(refineRequest.nodes.length).toBeLessThan(15);expect(refineRequest.instruction).toContain('heading');
+    await page.getByRole('textbox',{name:'文字内容',exact:true}).fill('A newer manual heading');
+    await expect(page.getByRole('button',{name:'应用修改',exact:true})).toBeDisabled();
+    await page.getByRole('button',{name:'生成修改建议',exact:true}).click();await expect(page.locator('.ai-proposal')).toBeVisible();
+    await page.getByRole('button',{name:'应用修改',exact:true}).click();await expect(frame.getByText('A more focused welcome',{exact:true})).toBeVisible();
+    await expect(frame.getByText('An introduction to the product.',{exact:true})).toBeVisible();
+    await page.getByRole('button',{name:'版本历史',exact:true}).click();
+    const history=page.getByRole('dialog',{name:'版本历史',exact:true});await expect(history.getByText('AI 修改前',{exact:true})).toBeVisible();
+    await history.getByRole('button',{name:'恢复',exact:true}).first().click();await history.getByRole('button',{name:'关闭',exact:true}).click();
+    await expect(frame.getByText('A newer manual heading',{exact:true})).toBeVisible();
+    await page.getByRole('button',{name:'返回模板库',exact:true}).click();
+    await page.unroute('**/api/status');await page.unroute('**/api/draft');await page.unroute('**/api/refine');
+  });
   // Verify every actual source-backed template, including export through the real UI.
-  for(const template of catalog.templates){
+  for(const template of (process.env.QUICK_ONLY?[]:catalog.templates)){
     await page.locator('.template-card').filter({has:page.getByRole('heading',{name:template.title['zh-CN'],exact:true})}).getByRole('button',{name:'开始改造',exact:true}).last().click();
     await page.waitForFunction(()=>document.querySelectorAll('.layer-item').length>0);
     const frame=page.frameLocator('iframe.gjs-frame');
@@ -135,10 +207,10 @@ try{
     console.log('TEMPLATE',template.id,'editable',desktop.text,'export',html.length,'mobile',mobile.contentWidth,mobile.width);
   }
   expect(renders.every(x=>x.editable&&x.export)).toBe(true);expect(errors).toEqual([]);
-  checks.push({name:'all 12 source-backed templates import and export through the editor',status:'passed'});
+  if(!process.env.QUICK_ONLY)checks.push({name:'all source-backed templates import and export through the editor',status:'passed'});
   console.log('Browser checks complete',checks.length);
 }catch(e){checks.push({name:'browser workflow',status:'failed',error:String(e).slice(0,1800)});console.error(String(e).slice(0,1400));process.exitCode=1;}
 finally{
-  await writeFile('validation/browser-report.json',JSON.stringify({renderer:'Chromium / Playwright',date:'2026-12-10',checks,renders,pageErrors:errors,actualInboxTested:false},null,2)+'\n');
+  await writeFile(process.env.QUICK_ONLY?'validation/quick-flow-report.json':'validation/browser-report.json',JSON.stringify({renderer:'Chromium / Playwright',date:'2026-12-10',checks,renders,pageErrors:errors,actualInboxTested:false},null,2)+'\n');
   await browser?.close();server.kill('SIGTERM');
 }

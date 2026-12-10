@@ -6,11 +6,11 @@ An internal, multi-brand email design workspace combining curated complete templ
 
 ## Project status
 
-**Local editing prototype.** The library and GrapesJS-based editor now run locally. The first batch contains 12 complete source-backed demonstration templates from two MIT-licensed projects, with original HTML preserved separately. Text/image/button styling, section reorder, undo/redo, IndexedDB drafts, saved versions, mobile preview, HTML/ZIP export and project backup/import are implemented. Check [validation/browser-report.json](validation/browser-report.json) for the actually executed Chromium workflow and per-template results.
+**Brief-first local prototype.** The library and GrapesJS-based editor now run locally. The first batch contains 40 complete source-backed demonstration templates from two MIT-licensed projects, with original HTML preserved separately. Text/image/button styling, section reorder, undo/redo, IndexedDB drafts, saved versions, mobile preview, HTML/ZIP export and project backup/import are implemented. Check [validation/browser-report.json](validation/browser-report.json) for the actually executed Chromium workflow and per-template results.
 
-AI model access, website extraction, team synchronization, shared hosting, internal authentication and actual inbox tests are not implemented. The AI panel explicitly shows that it is not connected. Drafts stay in the current browser; export a project JSON backup before changing device/browser or clearing browser storage.
+Create an email from a brand, purpose and confirmed campaign details. Local matching recommends three source-backed designs; rules filling works without a model. Optional static website reading, reusable brand profiles, compact-slot model copywriting and selection-scoped model proposals are implemented through the local dev service. Live model calls require server configuration and have not been tested with actual credentials. Team synchronization, shared hosting, internal authentication and actual inbox tests remain pending. See [assistant workflow](docs/en/assistant-workflow.md). Drafts stay in the current browser; export a project JSON backup before changing device/browser or clearing browser storage.
 
-The first-release target is **40–60 curated templates** with distinct layouts across industries and email purposes. Current source-backed demonstration imports: **12**. This is an initial editing trial, not a claim that the full curation target or real-inbox validation is complete. Per-template evidence remains separate from counts.
+The first-release target is **40–60 curated templates** with distinct layouts across industries and email purposes. Current source-backed demonstration imports: **40**. This is an initial editing trial, not a claim that the full curation target or real-inbox validation is complete. Per-template evidence remains separate from counts.
 
 ## Run locally
 
@@ -32,9 +32,9 @@ npm run test:browser
 
 Browser tests start and stop their own local server. On Linux they use the installed `@sparticuz/chromium` runtime; on other systems install the Playwright browser first with `npx playwright install chromium`, or provide `CHROMIUM_EXECUTABLE_PATH` on Linux.
 
-`npm run build:standalone` produces `../Email-Studio-Internal-Preview.html`, a self-contained local preview with the app, templates, photos and notices embedded. Download/open the file in a desktop browser. AI is not required or enabled. JSON backups can move drafts between the preview and the normal app. Shared storage is not provided.
+`npm run build:standalone` produces `../Email-Studio-Internal-Preview.html`, a self-contained local preview with the app, templates, photos and notices embedded. Download/open the file in a desktop browser. Rules filling works offline; AI and website reading require the configured local service. JSON backups can move drafts between the preview and the normal app. Shared storage is not provided.
 
-Template regeneration is optional: `python -m pip install -r requirements-curation.txt` then `python scripts/import_templates.py`. The script preserves original files, regenerates demonstration adaptations, and resets adaptation evidence. Re-run browser validation after regenerating.
+Template regeneration is optional: `python -m pip install -r requirements-curation.txt` then `python scripts/import_templates.py`. The script preserves original files, regenerates demonstration adaptations, and preserves validation only when both source and adaptation hashes match; changed output resets its adaptation evidence and requires browser validation.
 
 ## Before sending an exported email
 
@@ -54,6 +54,7 @@ Manual and AI edits must update the same versioned document. The approved previe
 
 | Document | English | 简体中文 |
 | --- | --- | --- |
+| Brief-first workflow and model setup | [Workflow](docs/en/assistant-workflow.md) | [流程与配置](docs/zh-CN/assistant-workflow.md) |
 | Product scope | [Scope](docs/en/product-scope.md) | [产品范围](docs/zh-CN/product-scope.md) |
 | Template standards | [Curation](docs/en/template-curation.md) | [模板收录标准](docs/zh-CN/template-curation.md) |
 | Delivery roadmap | [Roadmap](docs/en/roadmap.md) | [开发路线](docs/zh-CN/roadmap.md) |

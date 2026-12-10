@@ -10,7 +10,7 @@ export function matchesTemplate(template, query) {
   const q=query.trim().toLowerCase();if(!q)return true;
   const hay=JSON.stringify([template.title,template.industry,template.layout,template.purpose]).toLowerCase();
   if(hay.includes(q))return true;
-  const aliases={welcome:['welcome','onboarding','新用户','欢迎','启用'],launch:['launch','new product','新品','上新','发布'],newsletter:['newsletter','digest','通讯','简报','杂志'],recovery:['winback','win-back','cart','召回','挽回','购物车'],service:['service','服务','功能介绍'],event:['event','活动','邀请','报名'],lifecycle:['birthday','anniversary','生日','周年','感谢']};
+  const aliases={promotion:['promotion','sale','offer','促销','优惠'],notice:['notice','transactional','receipt','通知','订单','验证'],welcome:['welcome','onboarding','新用户','欢迎','启用'],launch:['launch','new product','新品','上新','发布'],newsletter:['newsletter','digest','通讯','简报','杂志'],recovery:['winback','win-back','cart','召回','挽回','购物车'],service:['service','服务','功能介绍'],event:['event','活动','邀请','报名'],lifecycle:['birthday','anniversary','生日','周年','感谢']};
   return (aliases[template.purpose]||[]).some(alias=>q.includes(alias));
 }
 export function compactEditorAttributes(html) {

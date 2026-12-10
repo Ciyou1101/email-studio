@@ -7,17 +7,21 @@ import { AlignCenter, AlignLeft, AlignRight, ArrowDown, ArrowLeft, ArrowUp, Arro
 import type { Draft, ExportReport, Lang, Template } from './types';
 import { translator } from './i18n';
 import { saveDraft } from './storage';
-import { escapeHtml, isSafeUrl } from './core.mjs';
+import { escapeHtml, isSafeUrl, assertCurrentRevision } from './core.mjs';
+import { assertScopedOperations } from './assistant-core.mjs';
+import type { PreparedDraft } from './QuickStart';
+import SelectionAssistant from './SelectionAssistant';
+import type { ScopedOperation } from './types';
 import { buildEmail, download, emailPackage } from './export';
 import { assetUrl, resolveHtmlAssets } from './resources';
 
-type Props = { template: Template; initialDraft?: Draft; lang: Lang; onLanguage: () => void; onBack: () => void };
+type Props = { template: Template; initialDraft?: Draft; prepared?:PreparedDraft; lang: Lang; onLanguage: () => void; onBack: () => void };
 type Selected = { id: string; tag: string; name: string; type: string; text: string; href: string; src: string; alt: string; style: Record<string,string> };
 const fieldStyleKeys = ['font-size','line-height','font-family','color','background-color','padding','width','border-radius'];
 
-export default function EditorWorkspace({ template, initialDraft, lang, onLanguage, onBack }: Props) {
+export default function EditorWorkspace({ template, initialDraft, prepared, lang, onLanguage, onBack }: Props) {
   const t = translator(lang); const canvas = useRef<HTMLDivElement>(null); const editorRef = useRef<Editor | null>(null);
-  const draftRef = useRef<Draft>(initialDraft || { id: crypto.randomUUID(), title: template.title[lang], templateId: template.id, updatedAt: new Date().toISOString(), revision: 0, data: {}, headComments: [], subject: '', preheader: '', outputLanguage: 'en', snapshots: [] });
+  const draftRef = useRef<Draft>(initialDraft || { id: crypto.randomUUID(), title: prepared?`${prepared.brief.brand} · ${template.title[lang]}`:template.title[lang], templateId: template.id, updatedAt: new Date().toISOString(), revision: 0, data: {}, headComments: [], subject:prepared?.subject||'', preheader:prepared?.preheader||'',outputLanguage:prepared?.brief.language||'en',snapshots:[], campaign:prepared?.brief,generation:prepared?.generation,needsReview:true });
   const [draft, setDraft] = useState(draftRef.current); const [ready, setReady] = useState(false);
   const [panel, setPanel] = useState<'layers'|'blocks'|'assets'|'assistant'>('layers');
   const [propertyTab, setPropertyTab] = useState<'content'|'design'|'settings'>('content');
@@ -68,7 +72,7 @@ export default function EditorWorkspace({ template, initialDraft, lang, onLangua
     (async () => {
       try {
         const response = await fetch(template.html); if (!response.ok) throw Error('Template unavailable');
-        const source = await response.text(); if (cancelled || !canvas.current) return;
+        const source = prepared?.html || await response.text(); if (cancelled || !canvas.current) return;
         const parsed = new DOMParser().parseFromString(source,'text/html');
         const style = [...parsed.head.querySelectorAll('style')].map(el => el.textContent).join('\n');
         const headRaw = source.match(/<head[^>]*>([\s\S]*?)<\/head>/i)?.[1] || '';
@@ -155,6 +159,21 @@ export default function EditorWorkspace({ template, initialDraft, lang, onLangua
     editorRef.current.loadProjectData(structuredClone(snapshot.data)); changed(); setSelection(null); await saveNow(); notify(t('restoreDone'));
   }
   async function openExport() { if(!editorRef.current)return;setBusy(true);try{const value=await saveNow();setExportData(await buildEmail(editorRef.current,value,template));}catch(e){setError(String(e));}finally{setBusy(false);} }
+  function assistantScope(){
+    const selected=editorRef.current?.getSelected();if(!selected)throw Error(lang==='en'?'Select a section or text first.':'请先选中一个区块或文字。');
+    const nodes:{id:string;tag:string;text:string;textEditable:boolean;style:Record<string,unknown>}[]=[];
+    function visit(c:Component){const el=c.getEl();if(el&&c.get('type')!=='comment'&&c.get('type')!=='textnode')nodes.push({id:c.getId(),tag:el.tagName,text:(el.childElementCount===0?el.textContent||'':'').slice(0,1800),textEditable:el.childElementCount===0&&/^(P|SPAN|A|H[1-6]|STRONG|EM|B|I|LI|DIV)$/.test(el.tagName),style:c.getStyle()});c.components().models.forEach(visit);}
+    visit(selected);if(nodes.length>60)throw Error(lang==='en'?'Select a smaller section.':'请选中更小的区块。');
+    return {revision:draftRef.current.revision,nodes,language:draftRef.current.outputLanguage};
+  }
+  async function applyAssistant(baseRevision:number,allowedIds:string[],operations:ScopedOperation[]){
+    const ed=editorRef.current;if(!ed)return;assertCurrentRevision(baseRevision,draftRef.current.revision);assertScopedOperations(operations,allowedIds);
+    const resolved=operations.map(op=>({op,c:find(op.id)}));if(resolved.some(x=>!x.c))throw Error('selection_changed');
+    if(resolved.some(({op,c})=>op.kind==='text'&&(!c!.getEl()||c!.getEl()!.childElementCount!==0)))throw Error('text_scope_changed');
+    draftRef.current={...draftRef.current,snapshots:[{id:crypto.randomUUID(),name:lang==='en'?'Before AI edit':'AI 修改前',savedAt:new Date().toISOString(),data:structuredClone(ed.getProjectData()),revision:draftRef.current.revision},...draftRef.current.snapshots].slice(0,10)};
+    for(const {op,c} of resolved){if(op.kind==='text'){const el=c!.getEl();if(!el||el.childElementCount!==0)throw Error('text_scope_changed');c!.components(escapeHtml(op.value));}else c!.addStyle({[op.property]:op.value});}
+    currentSelection();sectionList();await saveNow();notify(lang==='en'?'Changes applied. The previous version is saved.':'修改已应用，并保存了修改前版本。');
+  }
   const blocks=[['heading',Type,'headingBlock'],['text',Type,'textBlock'],['image',Image,'imageBlock'],['button',MousePointer2,'buttonBlock'],['section',LayoutGrid,'sectionBlock'],['columns',Columns2,'columnsBlock']] as const;
 
   return <div className="editor-shell">
@@ -163,9 +182,9 @@ export default function EditorWorkspace({ template, initialDraft, lang, onLangua
       {panel==='layers'&&<><p className="panel-description">{t('sectionHelp')}</p><div className="layers-list">{sections.map((s,index)=><div className={`layer-item ${selection?.id===s.id?'selected':''}`} key={s.id} draggable onDragStart={e=>{dragging.current=s.id;e.dataTransfer.setData('text/plain',s.id);}} onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();moveSection(dragging.current,s.id);}}><GripVertical size={14}/><button onClick={()=>{const component=find(s.id);if(component)editorRef.current?.select(component);}}><span className="layer-index">{String(index+1).padStart(2,'0')}</span><span>{s.name}</span></button><div className="layer-order"><button aria-label={`${t('up')} ${index+1}`} onClick={()=>index>0&&moveSection(s.id,sections[index-1].id)}><ArrowUp size={12}/></button></div></div>)}{!sections.length&&<p className="panel-description">{t('noLayers')}</p>}</div><div className="left-source"><Code2 size={15}/><span>{template.source.repository}</span><a aria-label={t('source')} href={template.source.url} target="_blank" rel="noreferrer"><ArrowUpRight size={14}/></a></div></>}
       {panel==='blocks'&&<div className="block-grid">{blocks.map(([kind,Icon,key])=><button key={kind} className="block-button" onClick={()=>addBlock(kind)}><Icon size={24} strokeWidth={1.5}/><span>{t(key)}</span></button>)}<button className="block-button" onClick={()=>addBlock('divider')}><span className="divider-icon"/><span>{t('dividerBlock')}</span></button></div>}
       {panel==='assets'&&<div className="assets-panel"><p>{t('assetsSub')}</p><button className="upload-zone" onClick={()=>uploadRef.current?.click()}><Upload size={24}/><strong>{t('upload')}</strong><small>{t('imageHelp')}</small></button><div className="asset-grid">{['food','interior','travel','fashion','work','coffee'].map(name=><button key={name} onClick={()=>{const c=editorRef.current?.getSelected();if(c?.is('image')){c.addAttributes({src:assetUrl(`/assets/${name}.jpg`),alt:`${name} — sample photograph`});currentSelection();notify(t('imageApplied'));}else notify(t('select'));}}><img src={assetUrl(`/assets/${name}.jpg`)} alt={name}/></button>)}</div></div>}
-      {panel==='assistant'&&<div className="assistant-empty"><span><Sparkles size={28}/></span><h3>{t('assistantTitle')}</h3><p>{t('assistantBody')}</p><div className="outline-pill">{t('assistantStatus')}</div></div>}
+      {panel==='assistant'&&<SelectionAssistant lang={lang} getScope={assistantScope} onApply={applyAssistant} revision={revision}/>}
     </aside>
-    <section className="canvas-area"><div className="canvas-meta"><span className="sample-badge">{t('demo')}</span><span>{device==='Desktop'?'600 px':'375 px'}</span><span>{template.source.license} source</span></div><div className="canvas-holder"><div ref={canvas} className="grapes-host" data-testid="editor-canvas"/>{!ready&&!error&&<div className="canvas-loading"><span className="spinner"/>{t('loading')}</div>}</div><div className="canvas-bottom"><MousePointer2 size={13}/>{lang==='en'?'Click to select · Double-click text to edit':'单击选中 · 双击文字直接编辑'}<span>rev. {revision}</span></div></section>
+    <section className="canvas-area"><div className="canvas-meta"><span className="sample-badge">{draft.campaign?(draft.generation?.mode==='model'?(lang==='en'?'AI draft · review required':'AI 草稿 · 待核对'):(lang==='en'?'Rules draft · review required':'规则草稿 · 待核对')):t('demo')}</span><span>{device==='Desktop'?'600 px':'375 px'}</span><span>{template.source.license} source</span></div><div className="canvas-holder"><div ref={canvas} className="grapes-host" data-testid="editor-canvas"/>{!ready&&!error&&<div className="canvas-loading"><span className="spinner"/>{t('loading')}</div>}</div><div className="canvas-bottom"><MousePointer2 size={13}/>{lang==='en'?'Click to select · Double-click text to edit':'单击选中 · 双击文字直接编辑'}<span>rev. {revision}</span></div></section>
     <aside className="properties-panel"><div className="properties-tabs">{(['content','design','settings'] as const).map(id=><button key={id} className={propertyTab===id?'active':''} onClick={()=>setPropertyTab(id)}>{id==='settings'?<Settings2 size={16}/>:t(id)}</button>)}</div>
       {propertyTab==='settings'?<div className="property-content"><div className="property-section"><h3>{t('settings')}</h3><label>{t('subject')}<input value={draft.subject} onChange={e=>metadata('subject',e.target.value)}/></label><label>{t('preheader')}<textarea rows={3} value={draft.preheader} onChange={e=>metadata('preheader',e.target.value)}/></label><label>{t('language')}<select value={draft.outputLanguage} onChange={e=>metadata('outputLanguage',e.target.value)}><option value="en">English</option><option value="zh-Hant">繁體中文</option><option value="zh-Hans">简体中文</option></select></label></div><p className="context-note">{t('demoNote')}</p><div className="property-section"><h3>{t('license')}</h3><p>{template.source.repository}</p><a href={template.source.url} target="_blank" rel="noreferrer">{t('source')}<ArrowUpRight size={13}/></a><p className="small-muted">MIT · {template.source.commit.slice(0,8)}</p></div></div>:!selection?<div className="selection-empty"><MousePointer2 size={31} strokeWidth={1.3}/><h3>{t('select')}</h3><p>{t('selectSub')}</p></div>:<div className="property-content" key={selection.id}><div className="selected-label"><span>&lt;{selection.tag}&gt;</span><strong>{selection.name}</strong></div><div className="selection-actions">{[[Copy,t('duplicate'),duplicate],[ArrowUp,t('up'),()=>moveSelected(-1)],[ArrowDown,t('down'),()=>moveSelected(1)],[ChevronRight,t('parent'),()=>{const p=editorRef.current?.getSelected()?.parent();if(p)editorRef.current?.select(p);}],[Trash2,t('remove'),remove]].map(([Icon,label,action],index)=>{const I=Icon as typeof Copy;return <button key={index} className={`icon-button ${index===4?'danger':''}`} aria-label={String(label)} title={String(label)} onClick={action as ()=>void}><I size={15}/></button>;})}</div>
         {propertyTab==='content'&&<div className="property-section">

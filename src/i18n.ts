@@ -2,7 +2,7 @@ import type { Lang } from './types';
 const en = {
   gallery: 'Template library', drafts: 'Your drafts', templates: 'Templates', workspace: 'Workspace', internal: 'INTERNAL WORKSPACE',
   hero: 'A great starting point.\nA distinctly yours finish.', heroSub: 'Start with a considered design. Shape every detail into your next email.',
-  search: 'Search templates, layouts, or industries…', all: 'All templates', welcome: 'Welcome', launch: 'Product launch', newsletter: 'Newsletter', recovery: 'Winback & recovery', service: 'Services', event: 'Events', lifecycle: 'Lifecycle',
+  search: 'Search templates, layouts, or industries…', all: 'All templates', promotion:'Promotions', notice:'Notices', welcome: 'Welcome', launch: 'Product launch', newsletter: 'Newsletter', recovery: 'Winback & recovery', service: 'Services', event: 'Events', lifecycle: 'Lifecycle',
   sourceBacked: 'Real source. Room to make it yours.', sourceSub: 'Complete templates, preserved source, and editable details. Each design starts with an original.',
   imported: 'source-backed templates', target: '40–60 template target', preview: 'Preview', use: 'Make it yours', source: 'Original source', close: 'Close',
   empty: 'No templates match yet.', clear: 'Clear filters', back: 'Back to library', saved: 'Saved on this browser', saving: 'Saving…', saveError: 'Could not save. Export a project backup.',
@@ -31,7 +31,7 @@ type Key = keyof typeof en;
 const zh: Record<Key, string> = {
   gallery: '模板库', drafts: '我的草稿', templates: '模板', workspace: '工作区', internal: '内部工作空间',
   hero: '从好设计出发，\n做成你的品牌。', heroSub: '选择一份成熟模板，把每个细节变成下一封邮件的亮点。',
-  search: '搜索模板、布局或行业…', all: '全部模板', welcome: '欢迎与启用', launch: '新品发布', newsletter: '内容通讯', recovery: '召回与挽回', service: '服务介绍', event: '活动邀请', lifecycle: '节日与关怀',
+  search: '搜索模板、布局或行业…', all: '全部模板', promotion:'优惠促销', notice:'事务通知', welcome: '欢迎与启用', launch: '新品发布', newsletter: '内容通讯', recovery: '召回与挽回', service: '服务介绍', event: '活动邀请', lifecycle: '节日与关怀',
   sourceBacked: '完整源码，留足你的创作空间。', sourceSub: '从完整设计开始，保留源码，开放每个可编辑细节。',
   imported: '套源码模板', target: '目标 40–60 套', preview: '预览', use: '开始改造', source: '原始源码', close: '关闭',
   empty: '暂时没有符合条件的模板。', clear: '清除筛选', back: '返回模板库', saved: '已保存到此浏览器', saving: '保存中…', saveError: '保存失败，请导出项目备份。',
@@ -57,4 +57,4 @@ const zh: Record<Key, string> = {
   assetsSub: '替换选中的图片，或把新图片加入邮件。', inserted: '模块已添加', noLayers: '暂时没有区块。',
 };
 export function translator(lang: Lang) { return (key: Key) => (lang === 'zh-CN' ? zh : en)[key]; }
-export const purposes = ['all', 'welcome', 'launch', 'newsletter', 'recovery', 'service', 'event', 'lifecycle'] as const;
+export const purposes = ['all', 'welcome', 'promotion', 'notice', 'launch', 'newsletter', 'recovery', 'service', 'event', 'lifecycle'] as const;

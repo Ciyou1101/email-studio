@@ -1,13 +1,14 @@
 {
   "status": "passed",
   "checks": [
-    "12 templates load from local file",
-    "network blocked",
-    "actual canvas text edit",
-    "375px mobile iframe",
-    "ZIP download"
+    "40 templates load offline",
+    "three-field rules-based draft",
+    "actual text edit",
+    "actual 375px canvas",
+    "ZIP with edited content and license"
   ],
-  "attemptedNetworkRequests": 1,
+  "networkRequestsBlocked": 1,
   "pageErrors": [],
+  "actualProviderCalled": false,
   "actualInboxTested": false
 }

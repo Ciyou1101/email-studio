@@ -6,11 +6,11 @@
 
 ## 当前状态
 
-**本地编辑原型阶段。** 模板库与基于 GrapesJS 的编辑器已可在本地运行。首批导入来自两个 MIT 项目的 12 套完整源码示意模板，并单独保留原始 HTML。已实现文字／图片／按钮样式编辑、区块排序、撤销重做、IndexedDB 草稿、保存版本、手机预览、HTML／ZIP 导出和项目备份／导入。实际执行的 Chromium 流程及逐模板结果见 [validation/browser-report.json](validation/browser-report.json)。
+**少量信息生成初稿的本地原型。** 模板库与基于 GrapesJS 的编辑器已可在本地运行。首批导入来自两个 MIT 项目的 40 套完整源码示意模板，并单独保留原始 HTML。已实现文字／图片／按钮样式编辑、区块排序、撤销重做、IndexedDB 草稿、保存版本、手机预览、HTML／ZIP 导出和项目备份／导入。实际执行的 Chromium 流程及逐模板结果见 [validation/browser-report.json](validation/browser-report.json)。
 
-AI 模型、官网提取、团队同步、共享部署、内部登录及真实收件测试尚未实现；AI 面板明确显示尚未连接。草稿仅保存在当前浏览器，更换设备／浏览器或清理存储前请导出项目 JSON 备份。
+新建邮件时提供品牌、目的与已确认活动内容，本地推荐三套源码设计，未配置模型也能规则填稿。本地开发服务已实现静态官网读取、品牌档案复用、文字槽位模型改写与选区修改建议；实际模型调用需配置服务端，尚未使用真实凭据验证。团队同步、共享部署、内部登录及真实收件测试仍待完成，详见[流程与模型配置](docs/zh-CN/assistant-workflow.md)。草稿仅保存在当前浏览器，更换设备／浏览器或清理存储前请导出项目 JSON 备份。
 
-第一版目标为跨行业、跨用途的 **40–60 套精选模板**。当前已导入源码示意模板：**12**。本批用于编辑流程验证，不代表已完成整个精选目标或真实邮箱验收；每套模板的证据独立记录。
+第一版目标为跨行业、跨用途的 **40–60 套精选模板**。当前已导入源码示意模板：**40**。本批用于编辑流程验证，不代表已完成整个精选目标或真实邮箱验收；每套模板的证据独立记录。
 
 ## 本地运行
 
@@ -32,9 +32,9 @@ npm run test:browser
 
 浏览器测试会自行启动并关闭本地服务。Linux 使用已安装的 `@sparticuz/chromium`；其他系统先运行 `npx playwright install chromium`，Linux 也可通过 `CHROMIUM_EXECUTABLE_PATH` 指定运行程序。
 
-`npm run build:standalone` 会生成 `../Email-Studio-Internal-Preview.html`，内嵌应用、模板、照片及许可声明。下载后用桌面浏览器打开即可试用，无需连接 AI。项目 JSON 可在试用文件和正常应用间转移草稿；此版本不提供团队共享存储。
+`npm run build:standalone` 会生成 `../Email-Studio-Internal-Preview.html`，内嵌应用、模板、照片及许可声明。下载后用桌面浏览器打开即可试用，规则填稿可离线使用，AI 与官网读取需要配置后的本地服务。项目 JSON 可在试用文件和正常应用间转移草稿；此版本不提供团队共享存储。
 
-可选重建模板：先执行 `python -m pip install -r requirements-curation.txt`，再执行 `python scripts/import_templates.py`。脚本保留原始文件，重新生成示意改编稿，并重置适配验证状态；重建后需重新执行浏览器验证。
+可选重建模板：先执行 `python -m pip install -r requirements-curation.txt`，再执行 `python scripts/import_templates.py`。脚本保留原始文件，重新生成示意改编稿，并仅在原始源码与适配稿哈希均匹配时保留验证状态；输出变化时会重置适配证据，需重新验证。
 
 ## 导出后发送前
 
@@ -54,6 +54,7 @@ npm run test:browser
 
 | 文档 | 简体中文 | English |
 | --- | --- | --- |
+| 初稿流程与模型配置 | [流程与配置](docs/zh-CN/assistant-workflow.md) | [Workflow](docs/en/assistant-workflow.md) |
 | 产品范围 | [产品范围](docs/zh-CN/product-scope.md) | [Scope](docs/en/product-scope.md) |
 | 模板收录标准 | [收录标准](docs/zh-CN/template-curation.md) | [Curation](docs/en/template-curation.md) |
 | 开发路线 | [开发路线](docs/zh-CN/roadmap.md) | [Roadmap](docs/en/roadmap.md) |

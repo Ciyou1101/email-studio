@@ -7,9 +7,9 @@
     "maximum": 60
   },
   "counts": {
-    "imported": 12,
-    "editable_verified": 12,
-    "export_verified": 12,
+    "imported": 40,
+    "editable_verified": 40,
+    "export_verified": 40,
     "inbox_verified": 0
   },
   "templates": [
@@ -28,6 +28,7 @@
         "en": "Image-led long-form story",
         "zh-CN": "大图叙事与多段图文"
       },
+      "content_slots": 82,
       "accent": "#ac793e",
       "cover": "/assets/food.jpg",
       "source_html": "/templates/colorlib/1/source.html",
@@ -59,7 +60,10 @@
         "browser_desktop": "passed",
         "evidence": "validation/browser-report.json",
         "html_size_budget": "review_long_template"
-      }
+      },
+      "photo_count": 9,
+      "has_hero_background": true,
+      "adapted_sha256": "4126c3a53f7b1674325bdd62dfd1e991d2dec06649b700f1c5ecfb5703fa74d6"
     },
     {
       "id": "cl-02",
@@ -76,6 +80,7 @@
         "en": "Alternating features and benefit columns",
         "zh-CN": "交错图文与优势多栏"
       },
+      "content_slots": 71,
       "accent": "#355b65",
       "cover": "/assets/work.jpg",
       "source_html": "/templates/colorlib/2/source.html",
@@ -107,7 +112,10 @@
         "browser_desktop": "passed",
         "evidence": "validation/browser-report.json",
         "html_size_budget": "passed"
-      }
+      },
+      "photo_count": 11,
+      "has_hero_background": true,
+      "adapted_sha256": "34bf93ccdd582ce15a0ad23611b5f3cc343774dd95d1a1b4c3cdb01225b1421e"
     },
     {
       "id": "cl-04",
@@ -124,6 +132,7 @@
         "en": "Editorial cards and article grid",
         "zh-CN": "编辑卡片与文章网格"
       },
+      "content_slots": 47,
       "accent": "#a06446",
       "cover": "/assets/interior.jpg",
       "source_html": "/templates/colorlib/4/source.html",
@@ -155,7 +164,10 @@
         "browser_desktop": "passed",
         "evidence": "validation/browser-report.json",
         "html_size_budget": "passed"
-      }
+      },
+      "photo_count": 6,
+      "has_hero_background": true,
+      "adapted_sha256": "b2796fe53e75c7ba87f17e606cede18cb04b625f8243ce978206c8df7ad43954"
     },
     {
       "id": "cl-05",
@@ -172,6 +184,7 @@
         "en": "Destination mosaic and trip guidance",
         "zh-CN": "目的地拼贴与出行指引"
       },
+      "content_slots": 66,
       "accent": "#467e78",
       "cover": "/assets/travel.jpg",
       "source_html": "/templates/colorlib/5/source.html",
@@ -203,7 +216,10 @@
         "browser_desktop": "passed",
         "evidence": "validation/browser-report.json",
         "html_size_budget": "passed"
-      }
+      },
+      "photo_count": 11,
+      "has_hero_background": true,
+      "adapted_sha256": "714975057cd713acde8ef8f27186bf2c7daeb6438db14e855c40e6ae1984e969"
     },
     {
       "id": "cl-06",
@@ -220,6 +236,7 @@
         "en": "Product grid and repeated shopping actions",
         "zh-CN": "商品网格与购买入口"
       },
+      "content_slots": 33,
       "accent": "#9f5267",
       "cover": "/assets/fashion.jpg",
       "source_html": "/templates/colorlib/6/source.html",
@@ -251,7 +268,10 @@
         "browser_desktop": "passed",
         "evidence": "validation/browser-report.json",
         "html_size_budget": "passed"
-      }
+      },
+      "photo_count": 6,
+      "has_hero_background": false,
+      "adapted_sha256": "91270cacece2d016cd91429abb910d20312fdc5615462fa0437947f20a9202f6"
     },
     {
       "id": "cl-12",
@@ -268,6 +288,7 @@
         "en": "Item summary with a single recovery action",
         "zh-CN": "商品清单与单一挽回行动"
       },
+      "content_slots": 28,
       "accent": "#1d8e88",
       "cover": "/assets/coffee.jpg",
       "source_html": "/templates/colorlib/12/source.html",
@@ -299,7 +320,10 @@
         "browser_desktop": "passed",
         "evidence": "validation/browser-report.json",
         "html_size_budget": "passed"
-      }
+      },
+      "photo_count": 0,
+      "has_hero_background": false,
+      "adapted_sha256": "49f8b4e9c792bba2ad1f67021506696344c8ef82a1d30c64e0070345d46282fe"
     },
     {
       "id": "cl-24",
@@ -316,6 +340,7 @@
         "en": "Typography-led digest without a large hero",
         "zh-CN": "文字主导的摘要通讯"
       },
+      "content_slots": 36,
       "accent": "#46566c",
       "cover": "/assets/interior.jpg",
       "source_html": "/templates/colorlib/24/source.html",
@@ -347,7 +372,10 @@
         "browser_desktop": "passed",
         "evidence": "validation/browser-report.json",
         "html_size_budget": "passed"
-      }
+      },
+      "photo_count": 0,
+      "has_hero_background": false,
+      "adapted_sha256": "e1aa42f4fef9588d45c2d0b3a2a5c4a61a84b99292c2ece1ecbc159f160d1dd4"
     },
     {
       "id": "cl-27",
@@ -364,6 +392,7 @@
         "en": "Oversized offer typography and short updates",
         "zh-CN": "大字号权益与更新摘要"
       },
+      "content_slots": 32,
       "accent": "#c54c42",
       "cover": "/assets/fashion.jpg",
       "source_html": "/templates/colorlib/27/source.html",
@@ -395,7 +424,10 @@
         "browser_desktop": "passed",
         "evidence": "validation/browser-report.json",
         "html_size_budget": "passed"
-      }
+      },
+      "photo_count": 0,
+      "has_hero_background": false,
+      "adapted_sha256": "0a924a65d9b0af361eb4ce23f655f789c6fc44bf2bdf11a34e8f308e90e7a9f0"
     },
     {
       "id": "mt-01",
@@ -412,6 +444,7 @@
         "en": "Welcome letter with activation and next steps",
         "zh-CN": "欢迎信与启用步骤"
       },
+      "content_slots": 13,
       "accent": "#417d61",
       "cover": "/assets/travel.jpg",
       "source_html": "/templates/mailteorite/html/account-activation/01-welcome-donation-activation.html",
@@ -443,7 +476,10 @@
         "browser_desktop": "passed",
         "evidence": "validation/browser-report.json",
         "html_size_budget": "passed"
-      }
+      },
+      "photo_count": 1,
+      "has_hero_background": false,
+      "adapted_sha256": "6ced806152f9abf9ec936588e5b500fc90dc043d73a2a2b23ba3eacc054f7770"
     },
     {
       "id": "mt-02",
@@ -460,6 +496,7 @@
         "en": "Teaser sequence and bold product reveal",
         "zh-CN": "悬念铺陈与新品揭晓"
       },
+      "content_slots": 15,
       "accent": "#6554a7",
       "cover": "/assets/work.jpg",
       "source_html": "/templates/mailteorite/html/product-launch/02-teaser-mystery.html",
@@ -491,7 +528,10 @@
         "browser_desktop": "passed",
         "evidence": "validation/browser-report.json",
         "html_size_budget": "passed"
-      }
+      },
+      "photo_count": 2,
+      "has_hero_background": false,
+      "adapted_sha256": "0b9e8388e84d6ad7ab779cdd588c6af3c8302b56e28f82fcfff19b0d9089c18f"
     },
     {
       "id": "mt-03",
@@ -508,6 +548,7 @@
         "en": "Data-led briefing with grouped insights",
         "zh-CN": "数据简报与分组洞察"
       },
+      "content_slots": 33,
       "accent": "#3b6495",
       "cover": "/assets/work.jpg",
       "source_html": "/templates/mailteorite/html/newsletter/01-weekly-data-analysis.html",
@@ -539,7 +580,10 @@
         "browser_desktop": "passed",
         "evidence": "validation/browser-report.json",
         "html_size_budget": "passed"
-      }
+      },
+      "photo_count": 6,
+      "has_hero_background": true,
+      "adapted_sha256": "c790c0e9a9f0cea1745b9de09eade40bdce40c2fef349262e5adbffd59147d8d"
     },
     {
       "id": "mt-04",
@@ -556,6 +600,7 @@
         "en": "Milestone celebration and impact story",
         "zh-CN": "周年庆祝与成果叙事"
       },
+      "content_slots": 23,
       "accent": "#9b642a",
       "cover": "/assets/coffee.jpg",
       "source_html": "/templates/mailteorite/html/reengagement/02-anniversary-milestone.html",
@@ -587,7 +632,1466 @@
         "browser_desktop": "passed",
         "evidence": "validation/browser-report.json",
         "html_size_budget": "passed"
-      }
+      },
+      "photo_count": 1,
+      "has_hero_background": false,
+      "adapted_sha256": "7c01575c046b66ce6b4d48042de80356e4a9186f80ea6bfe685b9e992e749f8e"
+    },
+    {
+      "id": "cl-03",
+      "title": {
+        "en": "Creative work, in focus",
+        "zh-CN": "创意作品集"
+      },
+      "purpose": "service",
+      "industry": {
+        "en": "Creative / Agency",
+        "zh-CN": "创意／设计"
+      },
+      "layout": {
+        "en": "Portfolio tiles and project details",
+        "zh-CN": "作品网格与项目介绍"
+      },
+      "content_slots": 37,
+      "accent": "#3a645e",
+      "cover": "/assets/interior.jpg",
+      "source_html": "/templates/colorlib/3/source.html",
+      "html": "/templates/colorlib/3/adapted.html",
+      "source": {
+        "repository": "ColorlibHQ/email-templates",
+        "commit": "3018557fe943fb1c3e3367aa52d39b2fca44f725",
+        "path": "3/index.html",
+        "url": "https://github.com/ColorlibHQ/email-templates/blob/3018557fe943fb1c3e3367aa52d39b2fca44f725/3/index.html",
+        "sha256": "6b4eabc1d72bae079391e90b3feb6b176cc723ece6c463ef9ba45dbbc2679000",
+        "git_blob_sha": "2bf7b4ddf2aaad52c6d0fc1cba7dd4376f4e0416",
+        "license": "MIT",
+        "license_path": "/templates/colorlib/LICENSE-MIT"
+      },
+      "is_demo": true,
+      "stage": "editing_trial_verified",
+      "adaptation": {
+        "en": "Original source retained. External images replaced with credited demonstration photography; sample marks replace source logos. Original structure and sample copy retained for editing trials; links use explicit placeholders. Review all facts and replace sample content before use.",
+        "zh-CN": "保留原始源码；外部图片替换为有来源记录的示意照片，标识替换为示意图。保留原结构及示例文案用于编辑验证，链接使用明确占位。使用前需核对事实并替换示例内容。"
+      },
+      "validation": {
+        "source": "passed",
+        "license": "passed",
+        "visual_review": "adapted_preview_available_not_user_approved",
+        "editable": "passed",
+        "export": "passed",
+        "inbox": "not_started",
+        "browser_desktop": "passed",
+        "browser_mobile": "passed",
+        "evidence": "validation/browser-report.json",
+        "html_size_budget": "passed"
+      },
+      "photo_count": 8,
+      "has_hero_background": false,
+      "adapted_sha256": "ab87489b502a811b4a33b678b776b5079ba631d2e0af2e1c8147ce26a28e1fc6"
+    },
+    {
+      "id": "cl-07",
+      "title": {
+        "en": "A season of inspiration",
+        "zh-CN": "季节生活指南"
+      },
+      "purpose": "lifecycle",
+      "industry": {
+        "en": "Lifestyle / Travel",
+        "zh-CN": "生活方式／旅游"
+      },
+      "layout": {
+        "en": "Seasonal hero and practical story blocks",
+        "zh-CN": "季节主视觉与实用内容"
+      },
+      "content_slots": 46,
+      "accent": "#4b6c71",
+      "cover": "/assets/travel.jpg",
+      "source_html": "/templates/colorlib/7/source.html",
+      "html": "/templates/colorlib/7/adapted.html",
+      "source": {
+        "repository": "ColorlibHQ/email-templates",
+        "commit": "3018557fe943fb1c3e3367aa52d39b2fca44f725",
+        "path": "7/index.html",
+        "url": "https://github.com/ColorlibHQ/email-templates/blob/3018557fe943fb1c3e3367aa52d39b2fca44f725/7/index.html",
+        "sha256": "c4581a28ccf6ca7c0941ce5b7d574d686d268d5fd90dd1832524d9868c2e9d3c",
+        "git_blob_sha": "7fc8557ad8c16da91c3738e3bd935a23916ce54b",
+        "license": "MIT",
+        "license_path": "/templates/colorlib/LICENSE-MIT"
+      },
+      "is_demo": true,
+      "stage": "editing_trial_verified",
+      "adaptation": {
+        "en": "Original source retained. External images replaced with credited demonstration photography; sample marks replace source logos. Original structure and sample copy retained for editing trials; links use explicit placeholders. Review all facts and replace sample content before use.",
+        "zh-CN": "保留原始源码；外部图片替换为有来源记录的示意照片，标识替换为示意图。保留原结构及示例文案用于编辑验证，链接使用明确占位。使用前需核对事实并替换示例内容。"
+      },
+      "validation": {
+        "source": "passed",
+        "license": "passed",
+        "visual_review": "adapted_preview_available_not_user_approved",
+        "editable": "passed",
+        "export": "passed",
+        "inbox": "not_started",
+        "browser_desktop": "passed",
+        "browser_mobile": "passed",
+        "evidence": "validation/browser-report.json",
+        "html_size_budget": "passed"
+      },
+      "photo_count": 7,
+      "has_hero_background": true,
+      "adapted_sha256": "7a4b5100ab12f91466e0070f523751cb0e441eb8e6d4677e4a7638662087ee9a"
+    },
+    {
+      "id": "cl-08",
+      "title": {
+        "en": "The considered sale",
+        "zh-CN": "时尚促销精选"
+      },
+      "purpose": "promotion",
+      "industry": {
+        "en": "Fashion / Retail",
+        "zh-CN": "时尚／零售"
+      },
+      "layout": {
+        "en": "Editorial sale banner and asymmetric collection",
+        "zh-CN": "编辑式促销与非对称商品展示"
+      },
+      "content_slots": 43,
+      "accent": "#9e6875",
+      "cover": "/assets/fashion.jpg",
+      "source_html": "/templates/colorlib/8/source.html",
+      "html": "/templates/colorlib/8/adapted.html",
+      "source": {
+        "repository": "ColorlibHQ/email-templates",
+        "commit": "3018557fe943fb1c3e3367aa52d39b2fca44f725",
+        "path": "8/index.html",
+        "url": "https://github.com/ColorlibHQ/email-templates/blob/3018557fe943fb1c3e3367aa52d39b2fca44f725/8/index.html",
+        "sha256": "4828fe65f832be3da46573c38ce9cd36d22ca888f7d2ad6e2472875b6809b879",
+        "git_blob_sha": "c0d89858f2498c5eb10decb9bec1f4b8f605479d",
+        "license": "MIT",
+        "license_path": "/templates/colorlib/LICENSE-MIT"
+      },
+      "is_demo": true,
+      "stage": "editing_trial_verified",
+      "adaptation": {
+        "en": "Original source retained. External images replaced with credited demonstration photography; sample marks replace source logos. Original structure and sample copy retained for editing trials; links use explicit placeholders. Review all facts and replace sample content before use.",
+        "zh-CN": "保留原始源码；外部图片替换为有来源记录的示意照片，标识替换为示意图。保留原结构及示例文案用于编辑验证，链接使用明确占位。使用前需核对事实并替换示例内容。"
+      },
+      "validation": {
+        "source": "passed",
+        "license": "passed",
+        "visual_review": "adapted_preview_available_not_user_approved",
+        "editable": "passed",
+        "export": "passed",
+        "inbox": "not_started",
+        "browser_desktop": "passed",
+        "browser_mobile": "passed",
+        "evidence": "validation/browser-report.json",
+        "html_size_budget": "passed"
+      },
+      "photo_count": 6,
+      "has_hero_background": true,
+      "adapted_sha256": "258218220e2f02fce620d44ec68646edae43b45ed3f658e53ba6e8b51c044f8b"
+    },
+    {
+      "id": "cl-09",
+      "title": {
+        "en": "Through a different lens",
+        "zh-CN": "摄影作品专题"
+      },
+      "purpose": "newsletter",
+      "industry": {
+        "en": "Photography / Art",
+        "zh-CN": "摄影／艺术"
+      },
+      "layout": {
+        "en": "Large photo sequence with compact captions",
+        "zh-CN": "连续大图与精简图说"
+      },
+      "content_slots": 27,
+      "accent": "#6c7671",
+      "cover": "/assets/travel.jpg",
+      "source_html": "/templates/colorlib/9/source.html",
+      "html": "/templates/colorlib/9/adapted.html",
+      "source": {
+        "repository": "ColorlibHQ/email-templates",
+        "commit": "3018557fe943fb1c3e3367aa52d39b2fca44f725",
+        "path": "9/index.html",
+        "url": "https://github.com/ColorlibHQ/email-templates/blob/3018557fe943fb1c3e3367aa52d39b2fca44f725/9/index.html",
+        "sha256": "d3c0a85f3f198a94202bdd041642ce190efd2eba3a2b3ce0ec971c86fb052e8d",
+        "git_blob_sha": "97db1df41a7974b86036698a47204d0ffcddeee3",
+        "license": "MIT",
+        "license_path": "/templates/colorlib/LICENSE-MIT"
+      },
+      "is_demo": true,
+      "stage": "editing_trial_verified",
+      "adaptation": {
+        "en": "Original source retained. External images replaced with credited demonstration photography; sample marks replace source logos. Original structure and sample copy retained for editing trials; links use explicit placeholders. Review all facts and replace sample content before use.",
+        "zh-CN": "保留原始源码；外部图片替换为有来源记录的示意照片，标识替换为示意图。保留原结构及示例文案用于编辑验证，链接使用明确占位。使用前需核对事实并替换示例内容。"
+      },
+      "validation": {
+        "source": "passed",
+        "license": "passed",
+        "visual_review": "adapted_preview_available_not_user_approved",
+        "editable": "passed",
+        "export": "passed",
+        "inbox": "not_started",
+        "browser_desktop": "passed",
+        "browser_mobile": "passed",
+        "evidence": "validation/browser-report.json",
+        "html_size_budget": "passed"
+      },
+      "photo_count": 8,
+      "has_hero_background": true,
+      "adapted_sha256": "c12d61ca255ba7fdb361470738cf558a2bd6786841ae343365f3fc53758fd567"
+    },
+    {
+      "id": "cl-10",
+      "title": {
+        "en": "One step to verify",
+        "zh-CN": "账户验证通知"
+      },
+      "purpose": "notice",
+      "industry": {
+        "en": "Apps / Accounts",
+        "zh-CN": "应用／账户"
+      },
+      "layout": {
+        "en": "Centered verification action with a small mark",
+        "zh-CN": "居中验证按钮与轻量标识"
+      },
+      "content_slots": 18,
+      "accent": "#477db2",
+      "cover": "/assets/work.jpg",
+      "source_html": "/templates/colorlib/10/source.html",
+      "html": "/templates/colorlib/10/adapted.html",
+      "source": {
+        "repository": "ColorlibHQ/email-templates",
+        "commit": "3018557fe943fb1c3e3367aa52d39b2fca44f725",
+        "path": "10/index.html",
+        "url": "https://github.com/ColorlibHQ/email-templates/blob/3018557fe943fb1c3e3367aa52d39b2fca44f725/10/index.html",
+        "sha256": "0ceb65f62d5c2df6580271a00a703a746cca178e7a17058efe76db2474037e44",
+        "git_blob_sha": "5457c2304988e83c15c4383eeb60ee73aed2e868",
+        "license": "MIT",
+        "license_path": "/templates/colorlib/LICENSE-MIT"
+      },
+      "is_demo": true,
+      "stage": "editing_trial_verified",
+      "adaptation": {
+        "en": "Original source retained. External images replaced with credited demonstration photography; sample marks replace source logos. Original structure and sample copy retained for editing trials; links use explicit placeholders. Review all facts and replace sample content before use.",
+        "zh-CN": "保留原始源码；外部图片替换为有来源记录的示意照片，标识替换为示意图。保留原结构及示例文案用于编辑验证，链接使用明确占位。使用前需核对事实并替换示例内容。"
+      },
+      "validation": {
+        "source": "passed",
+        "license": "passed",
+        "visual_review": "adapted_preview_available_not_user_approved",
+        "editable": "passed",
+        "export": "passed",
+        "inbox": "not_started",
+        "browser_desktop": "passed",
+        "browser_mobile": "passed",
+        "evidence": "validation/browser-report.json",
+        "html_size_budget": "passed"
+      },
+      "photo_count": 1,
+      "has_hero_background": false,
+      "adapted_sha256": "eb62c99b5e6013eb780ec48f4e0404b90f1c45953ca058006edaa9743fad4bd0"
+    },
+    {
+      "id": "cl-13",
+      "title": {
+        "en": "Your next discovery",
+        "zh-CN": "内容订阅推荐"
+      },
+      "purpose": "newsletter",
+      "industry": {
+        "en": "Creator / Community",
+        "zh-CN": "创作者／社区"
+      },
+      "layout": {
+        "en": "Creator introduction with a curated collection",
+        "zh-CN": "创作者介绍与精选合集"
+      },
+      "content_slots": 29,
+      "accent": "#a86852",
+      "cover": "/assets/interior.jpg",
+      "source_html": "/templates/colorlib/13/source.html",
+      "html": "/templates/colorlib/13/adapted.html",
+      "source": {
+        "repository": "ColorlibHQ/email-templates",
+        "commit": "3018557fe943fb1c3e3367aa52d39b2fca44f725",
+        "path": "13/index.html",
+        "url": "https://github.com/ColorlibHQ/email-templates/blob/3018557fe943fb1c3e3367aa52d39b2fca44f725/13/index.html",
+        "sha256": "157f747970c9b77528ab7ff6ff4e3bdf63a6f47e3c2662f24a7b66ed9d2fad23",
+        "git_blob_sha": "080d77ecc0a96b22c50a4952ee743f26de0b0405",
+        "license": "MIT",
+        "license_path": "/templates/colorlib/LICENSE-MIT"
+      },
+      "is_demo": true,
+      "stage": "editing_trial_verified",
+      "adaptation": {
+        "en": "Original source retained. External images replaced with credited demonstration photography; sample marks replace source logos. Original structure and sample copy retained for editing trials; links use explicit placeholders. Review all facts and replace sample content before use.",
+        "zh-CN": "保留原始源码；外部图片替换为有来源记录的示意照片，标识替换为示意图。保留原结构及示例文案用于编辑验证，链接使用明确占位。使用前需核对事实并替换示例内容。"
+      },
+      "validation": {
+        "source": "passed",
+        "license": "passed",
+        "visual_review": "adapted_preview_available_not_user_approved",
+        "editable": "passed",
+        "export": "passed",
+        "inbox": "not_started",
+        "browser_desktop": "passed",
+        "browser_mobile": "passed",
+        "evidence": "validation/browser-report.json",
+        "html_size_budget": "passed"
+      },
+      "photo_count": 4,
+      "has_hero_background": false,
+      "adapted_sha256": "55b89af44b26863c336fdadde8c3224e8ed2acc64a4d4cc840f88876a2fe3f53"
+    },
+    {
+      "id": "cl-14",
+      "title": {
+        "en": "Choose your next plan",
+        "zh-CN": "服务套餐对比"
+      },
+      "purpose": "service",
+      "industry": {
+        "en": "Business / SaaS",
+        "zh-CN": "商业／软件"
+      },
+      "layout": {
+        "en": "Benefit story and side-by-side pricing plans",
+        "zh-CN": "优势介绍与并排套餐"
+      },
+      "content_slots": 83,
+      "accent": "#3d6d97",
+      "cover": "/assets/work.jpg",
+      "source_html": "/templates/colorlib/14/source.html",
+      "html": "/templates/colorlib/14/adapted.html",
+      "source": {
+        "repository": "ColorlibHQ/email-templates",
+        "commit": "3018557fe943fb1c3e3367aa52d39b2fca44f725",
+        "path": "14/index.html",
+        "url": "https://github.com/ColorlibHQ/email-templates/blob/3018557fe943fb1c3e3367aa52d39b2fca44f725/14/index.html",
+        "sha256": "d9875ff974abfd1c10cc611660887ca3999aa2e3148442a2ca9d63e537b70720",
+        "git_blob_sha": "01226a5b87cd987617a6444caac631df9ce43362",
+        "license": "MIT",
+        "license_path": "/templates/colorlib/LICENSE-MIT"
+      },
+      "is_demo": true,
+      "stage": "editing_trial_verified",
+      "adaptation": {
+        "en": "Original source retained. External images replaced with credited demonstration photography; sample marks replace source logos. Original structure and sample copy retained for editing trials; links use explicit placeholders. Review all facts and replace sample content before use.",
+        "zh-CN": "保留原始源码；外部图片替换为有来源记录的示意照片，标识替换为示意图。保留原结构及示例文案用于编辑验证，链接使用明确占位。使用前需核对事实并替换示例内容。"
+      },
+      "validation": {
+        "source": "passed",
+        "license": "passed",
+        "visual_review": "adapted_preview_available_not_user_approved",
+        "editable": "passed",
+        "export": "passed",
+        "inbox": "not_started",
+        "browser_desktop": "passed",
+        "browser_mobile": "passed",
+        "evidence": "validation/browser-report.json",
+        "html_size_budget": "passed"
+      },
+      "photo_count": 8,
+      "has_hero_background": false,
+      "adapted_sha256": "8043b5d04ef8e8792a6454b29f0396dc3f92b1436b605f2f46379d838014a6bf"
+    },
+    {
+      "id": "cl-16",
+      "title": {
+        "en": "Make room to move",
+        "zh-CN": "运动体验邀请"
+      },
+      "purpose": "service",
+      "industry": {
+        "en": "Fitness / Wellness",
+        "zh-CN": "运动／健康"
+      },
+      "layout": {
+        "en": "Workout hero and alternating training features",
+        "zh-CN": "运动主图与交错课程介绍"
+      },
+      "content_slots": 26,
+      "accent": "#d1773f",
+      "cover": "/assets/travel.jpg",
+      "source_html": "/templates/colorlib/16/source.html",
+      "html": "/templates/colorlib/16/adapted.html",
+      "source": {
+        "repository": "ColorlibHQ/email-templates",
+        "commit": "3018557fe943fb1c3e3367aa52d39b2fca44f725",
+        "path": "16/index.html",
+        "url": "https://github.com/ColorlibHQ/email-templates/blob/3018557fe943fb1c3e3367aa52d39b2fca44f725/16/index.html",
+        "sha256": "dec85f7ff442e6f01d7371722cc7f2154283ee8af6c60ba712c1db72cc0a11ac",
+        "git_blob_sha": "e1a972157b154818640315cf4cee816a3e5a8906",
+        "license": "MIT",
+        "license_path": "/templates/colorlib/LICENSE-MIT"
+      },
+      "is_demo": true,
+      "stage": "editing_trial_verified",
+      "adaptation": {
+        "en": "Original source retained. External images replaced with credited demonstration photography; sample marks replace source logos. Original structure and sample copy retained for editing trials; links use explicit placeholders. Review all facts and replace sample content before use.",
+        "zh-CN": "保留原始源码；外部图片替换为有来源记录的示意照片，标识替换为示意图。保留原结构及示例文案用于编辑验证，链接使用明确占位。使用前需核对事实并替换示例内容。"
+      },
+      "validation": {
+        "source": "passed",
+        "license": "passed",
+        "visual_review": "adapted_preview_available_not_user_approved",
+        "editable": "passed",
+        "export": "passed",
+        "inbox": "not_started",
+        "browser_desktop": "passed",
+        "browser_mobile": "passed",
+        "evidence": "validation/browser-report.json",
+        "html_size_budget": "passed"
+      },
+      "photo_count": 7,
+      "has_hero_background": true,
+      "adapted_sha256": "05a1d6cab89b9e07aaa1142a487cff37368c7890de94945f425145a261a9033f"
+    },
+    {
+      "id": "cl-17",
+      "title": {
+        "en": "A place to call yours",
+        "zh-CN": "房产精选推荐"
+      },
+      "purpose": "promotion",
+      "industry": {
+        "en": "Property / Hospitality",
+        "zh-CN": "房产／酒店"
+      },
+      "layout": {
+        "en": "Listing cards, feature columns and service proof",
+        "zh-CN": "房源卡片、优势多栏与服务介绍"
+      },
+      "content_slots": 62,
+      "accent": "#79705c",
+      "cover": "/assets/interior.jpg",
+      "source_html": "/templates/colorlib/17/source.html",
+      "html": "/templates/colorlib/17/adapted.html",
+      "source": {
+        "repository": "ColorlibHQ/email-templates",
+        "commit": "3018557fe943fb1c3e3367aa52d39b2fca44f725",
+        "path": "17/index.html",
+        "url": "https://github.com/ColorlibHQ/email-templates/blob/3018557fe943fb1c3e3367aa52d39b2fca44f725/17/index.html",
+        "sha256": "9c300ab3d61ff27d598115bde3ad1e37f52091735b941057c0220503266e99bc",
+        "git_blob_sha": "97d89687a13d5b1a4083e23ff5d8de909823506a",
+        "license": "MIT",
+        "license_path": "/templates/colorlib/LICENSE-MIT"
+      },
+      "is_demo": true,
+      "stage": "editing_trial_verified",
+      "adaptation": {
+        "en": "Original source retained. External images replaced with credited demonstration photography; sample marks replace source logos. Original structure and sample copy retained for editing trials; links use explicit placeholders. Review all facts and replace sample content before use.",
+        "zh-CN": "保留原始源码；外部图片替换为有来源记录的示意照片，标识替换为示意图。保留原结构及示例文案用于编辑验证，链接使用明确占位。使用前需核对事实并替换示例内容。"
+      },
+      "validation": {
+        "source": "passed",
+        "license": "passed",
+        "visual_review": "adapted_preview_available_not_user_approved",
+        "editable": "passed",
+        "export": "passed",
+        "inbox": "not_started",
+        "browser_desktop": "passed",
+        "browser_mobile": "passed",
+        "evidence": "validation/browser-report.json",
+        "html_size_budget": "passed"
+      },
+      "photo_count": 5,
+      "has_hero_background": true,
+      "adapted_sha256": "4d628e303c31f2eba85fe155bdc35616d379afdb6ccb35c94442e7c39a7e3ca6"
+    },
+    {
+      "id": "cl-18",
+      "title": {
+        "en": "A little extra, for you",
+        "zh-CN": "会员专属权益"
+      },
+      "purpose": "promotion",
+      "industry": {
+        "en": "Retail / Membership",
+        "zh-CN": "零售／会员"
+      },
+      "layout": {
+        "en": "Compact offer and three-part value summary",
+        "zh-CN": "紧凑优惠与三段价值摘要"
+      },
+      "content_slots": 35,
+      "accent": "#8f633f",
+      "cover": "/assets/coffee.jpg",
+      "source_html": "/templates/colorlib/18/source.html",
+      "html": "/templates/colorlib/18/adapted.html",
+      "source": {
+        "repository": "ColorlibHQ/email-templates",
+        "commit": "3018557fe943fb1c3e3367aa52d39b2fca44f725",
+        "path": "18/index.html",
+        "url": "https://github.com/ColorlibHQ/email-templates/blob/3018557fe943fb1c3e3367aa52d39b2fca44f725/18/index.html",
+        "sha256": "20d4477a9a085c116f0b6de614271a0437be9bab3cb99c59a57b21bc6ee420b0",
+        "git_blob_sha": "902f995f995ee8ad2ad53b0a05e3db86df827474",
+        "license": "MIT",
+        "license_path": "/templates/colorlib/LICENSE-MIT"
+      },
+      "is_demo": true,
+      "stage": "editing_trial_verified",
+      "adaptation": {
+        "en": "Original source retained. External images replaced with credited demonstration photography; sample marks replace source logos. Original structure and sample copy retained for editing trials; links use explicit placeholders. Review all facts and replace sample content before use.",
+        "zh-CN": "保留原始源码；外部图片替换为有来源记录的示意照片，标识替换为示意图。保留原结构及示例文案用于编辑验证，链接使用明确占位。使用前需核对事实并替换示例内容。"
+      },
+      "validation": {
+        "source": "passed",
+        "license": "passed",
+        "visual_review": "adapted_preview_available_not_user_approved",
+        "editable": "passed",
+        "export": "passed",
+        "inbox": "not_started",
+        "browser_desktop": "passed",
+        "browser_mobile": "passed",
+        "evidence": "validation/browser-report.json",
+        "html_size_budget": "passed"
+      },
+      "photo_count": 0,
+      "has_hero_background": true,
+      "adapted_sha256": "826ecb94c024fb2d8e482b02fc2e797b73cc7618f17645dfe76c4acabbb80cf9"
+    },
+    {
+      "id": "cl-19",
+      "title": {
+        "en": "Come together",
+        "zh-CN": "社区服务与活动"
+      },
+      "purpose": "event",
+      "industry": {
+        "en": "Community / Services",
+        "zh-CN": "社区／服务"
+      },
+      "layout": {
+        "en": "Community mission and event-oriented sections",
+        "zh-CN": "社区理念与活动分区"
+      },
+      "content_slots": 61,
+      "accent": "#9b744d",
+      "cover": "/assets/interior.jpg",
+      "source_html": "/templates/colorlib/19/source.html",
+      "html": "/templates/colorlib/19/adapted.html",
+      "source": {
+        "repository": "ColorlibHQ/email-templates",
+        "commit": "3018557fe943fb1c3e3367aa52d39b2fca44f725",
+        "path": "19/index.html",
+        "url": "https://github.com/ColorlibHQ/email-templates/blob/3018557fe943fb1c3e3367aa52d39b2fca44f725/19/index.html",
+        "sha256": "53afaa272dac5504de65b6064de7fedfc38ba29f45ad03873a70e5d4b9cbc92a",
+        "git_blob_sha": "f929a0f161ff6c4c7ce5f8d55a505676c8188351",
+        "license": "MIT",
+        "license_path": "/templates/colorlib/LICENSE-MIT"
+      },
+      "is_demo": true,
+      "stage": "editing_trial_verified",
+      "adaptation": {
+        "en": "Original source retained. External images replaced with credited demonstration photography; sample marks replace source logos. Original structure and sample copy retained for editing trials; links use explicit placeholders. Review all facts and replace sample content before use.",
+        "zh-CN": "保留原始源码；外部图片替换为有来源记录的示意照片，标识替换为示意图。保留原结构及示例文案用于编辑验证，链接使用明确占位。使用前需核对事实并替换示例内容。"
+      },
+      "validation": {
+        "source": "passed",
+        "license": "passed",
+        "visual_review": "adapted_preview_available_not_user_approved",
+        "editable": "passed",
+        "export": "passed",
+        "inbox": "not_started",
+        "browser_desktop": "passed",
+        "browser_mobile": "passed",
+        "evidence": "validation/browser-report.json",
+        "html_size_budget": "passed"
+      },
+      "photo_count": 4,
+      "has_hero_background": true,
+      "adapted_sha256": "b91cf7966654ffd9f19798895c4714166f65ada497831e2808b50bddc8f12a27"
+    },
+    {
+      "id": "cl-20",
+      "title": {
+        "en": "See you at the event",
+        "zh-CN": "会议报名邀请"
+      },
+      "purpose": "event",
+      "industry": {
+        "en": "Events / Education",
+        "zh-CN": "活动／教育"
+      },
+      "layout": {
+        "en": "Conference hero, speakers, agenda and packages",
+        "zh-CN": "会议主图、嘉宾、议程与套餐"
+      },
+      "content_slots": 68,
+      "accent": "#8663b7",
+      "cover": "/assets/work.jpg",
+      "source_html": "/templates/colorlib/20/source.html",
+      "html": "/templates/colorlib/20/adapted.html",
+      "source": {
+        "repository": "ColorlibHQ/email-templates",
+        "commit": "3018557fe943fb1c3e3367aa52d39b2fca44f725",
+        "path": "20/index.html",
+        "url": "https://github.com/ColorlibHQ/email-templates/blob/3018557fe943fb1c3e3367aa52d39b2fca44f725/20/index.html",
+        "sha256": "f910e2fcdd28a6abfe033cf0851b74c3cb10901c6be15b5380e9f0997b26d2fe",
+        "git_blob_sha": "61d3bb4d3716f1543ce6deabb7dc971aed3f1e77",
+        "license": "MIT",
+        "license_path": "/templates/colorlib/LICENSE-MIT"
+      },
+      "is_demo": true,
+      "stage": "editing_trial_verified",
+      "adaptation": {
+        "en": "Original source retained. External images replaced with credited demonstration photography; sample marks replace source logos. Original structure and sample copy retained for editing trials; links use explicit placeholders. Review all facts and replace sample content before use.",
+        "zh-CN": "保留原始源码；外部图片替换为有来源记录的示意照片，标识替换为示意图。保留原结构及示例文案用于编辑验证，链接使用明确占位。使用前需核对事实并替换示例内容。"
+      },
+      "validation": {
+        "source": "passed",
+        "license": "passed",
+        "visual_review": "adapted_preview_available_not_user_approved",
+        "editable": "passed",
+        "export": "passed",
+        "inbox": "not_started",
+        "browser_desktop": "passed",
+        "browser_mobile": "passed",
+        "evidence": "validation/browser-report.json",
+        "html_size_budget": "passed"
+      },
+      "photo_count": 4,
+      "has_hero_background": true,
+      "adapted_sha256": "028366809fb622b97f852986b8468f0df01a0d7892d841db1d7d4b4dfff5c7ac"
+    },
+    {
+      "id": "cl-21",
+      "title": {
+        "en": "Your first three steps",
+        "zh-CN": "产品启用指引"
+      },
+      "purpose": "welcome",
+      "industry": {
+        "en": "Apps / SaaS",
+        "zh-CN": "应用／软件"
+      },
+      "layout": {
+        "en": "Typography-led numbered onboarding steps",
+        "zh-CN": "文字主导的编号启用步骤"
+      },
+      "content_slots": 27,
+      "accent": "#426d9a",
+      "cover": "/assets/work.jpg",
+      "source_html": "/templates/colorlib/21/source.html",
+      "html": "/templates/colorlib/21/adapted.html",
+      "source": {
+        "repository": "ColorlibHQ/email-templates",
+        "commit": "3018557fe943fb1c3e3367aa52d39b2fca44f725",
+        "path": "21/index.html",
+        "url": "https://github.com/ColorlibHQ/email-templates/blob/3018557fe943fb1c3e3367aa52d39b2fca44f725/21/index.html",
+        "sha256": "32f75f3c142acf6d93c06b67175950a05df9489d4ff54769074662ee6f59d220",
+        "git_blob_sha": "8e2a7fb75e5bb3eefb1db2e9ad30b45fd1b33d8f",
+        "license": "MIT",
+        "license_path": "/templates/colorlib/LICENSE-MIT"
+      },
+      "is_demo": true,
+      "stage": "editing_trial_verified",
+      "adaptation": {
+        "en": "Original source retained. External images replaced with credited demonstration photography; sample marks replace source logos. Original structure and sample copy retained for editing trials; links use explicit placeholders. Review all facts and replace sample content before use.",
+        "zh-CN": "保留原始源码；外部图片替换为有来源记录的示意照片，标识替换为示意图。保留原结构及示例文案用于编辑验证，链接使用明确占位。使用前需核对事实并替换示例内容。"
+      },
+      "validation": {
+        "source": "passed",
+        "license": "passed",
+        "visual_review": "adapted_preview_available_not_user_approved",
+        "editable": "passed",
+        "export": "passed",
+        "inbox": "not_started",
+        "browser_desktop": "passed",
+        "browser_mobile": "passed",
+        "evidence": "validation/browser-report.json",
+        "html_size_budget": "passed"
+      },
+      "photo_count": 0,
+      "has_hero_background": false,
+      "adapted_sha256": "d2f8ffaa48673cd414c8f836b9ab2989cac532b76742223dfc2f740d388cbbe4"
+    },
+    {
+      "id": "cl-22",
+      "title": {
+        "en": "The order details",
+        "zh-CN": "订单明细通知"
+      },
+      "purpose": "notice",
+      "industry": {
+        "en": "Ecommerce / Orders",
+        "zh-CN": "电商／订单"
+      },
+      "layout": {
+        "en": "Itemized receipt and paired order summaries",
+        "zh-CN": "逐项收据与双列订单信息"
+      },
+      "content_slots": 45,
+      "accent": "#50535a",
+      "cover": "/assets/fashion.jpg",
+      "source_html": "/templates/colorlib/22/source.html",
+      "html": "/templates/colorlib/22/adapted.html",
+      "source": {
+        "repository": "ColorlibHQ/email-templates",
+        "commit": "3018557fe943fb1c3e3367aa52d39b2fca44f725",
+        "path": "22/index.html",
+        "url": "https://github.com/ColorlibHQ/email-templates/blob/3018557fe943fb1c3e3367aa52d39b2fca44f725/22/index.html",
+        "sha256": "1758b5e0dd59802e85b496c063db95836189fed792f6808a0c3cf8ef9769992e",
+        "git_blob_sha": "4608355be59646cf21ffa49a3567cde9aae66959",
+        "license": "MIT",
+        "license_path": "/templates/colorlib/LICENSE-MIT"
+      },
+      "is_demo": true,
+      "stage": "editing_trial_verified",
+      "adaptation": {
+        "en": "Original source retained. External images replaced with credited demonstration photography; sample marks replace source logos. Original structure and sample copy retained for editing trials; links use explicit placeholders. Review all facts and replace sample content before use.",
+        "zh-CN": "保留原始源码；外部图片替换为有来源记录的示意照片，标识替换为示意图。保留原结构及示例文案用于编辑验证，链接使用明确占位。使用前需核对事实并替换示例内容。"
+      },
+      "validation": {
+        "source": "passed",
+        "license": "passed",
+        "visual_review": "adapted_preview_available_not_user_approved",
+        "editable": "passed",
+        "export": "passed",
+        "inbox": "not_started",
+        "browser_desktop": "passed",
+        "browser_mobile": "passed",
+        "evidence": "validation/browser-report.json",
+        "html_size_budget": "passed"
+      },
+      "photo_count": 0,
+      "has_hero_background": false,
+      "adapted_sha256": "d819e2b1fa538ab9115c5060e52e22d7dc85e2ad4c7196860b4dff5fe72fbc81"
+    },
+    {
+      "id": "cl-23",
+      "title": {
+        "en": "A secure next step",
+        "zh-CN": "密码重设通知"
+      },
+      "purpose": "notice",
+      "industry": {
+        "en": "Apps / Security",
+        "zh-CN": "应用／安全"
+      },
+      "layout": {
+        "en": "Minimal security action and account metadata",
+        "zh-CN": "极简安全操作与账户摘要"
+      },
+      "content_slots": 27,
+      "accent": "#3c5268",
+      "cover": "/assets/work.jpg",
+      "source_html": "/templates/colorlib/23/source.html",
+      "html": "/templates/colorlib/23/adapted.html",
+      "source": {
+        "repository": "ColorlibHQ/email-templates",
+        "commit": "3018557fe943fb1c3e3367aa52d39b2fca44f725",
+        "path": "23/index.html",
+        "url": "https://github.com/ColorlibHQ/email-templates/blob/3018557fe943fb1c3e3367aa52d39b2fca44f725/23/index.html",
+        "sha256": "3b849026973ebc96cce31524c32c0ab0ce8a7e1c3a37d53fd097782d2c83bff9",
+        "git_blob_sha": "33e84efa0e54813d8137d34b731a44f88c9abba3",
+        "license": "MIT",
+        "license_path": "/templates/colorlib/LICENSE-MIT"
+      },
+      "is_demo": true,
+      "stage": "editing_trial_verified",
+      "adaptation": {
+        "en": "Original source retained. External images replaced with credited demonstration photography; sample marks replace source logos. Original structure and sample copy retained for editing trials; links use explicit placeholders. Review all facts and replace sample content before use.",
+        "zh-CN": "保留原始源码；外部图片替换为有来源记录的示意照片，标识替换为示意图。保留原结构及示例文案用于编辑验证，链接使用明确占位。使用前需核对事实并替换示例内容。"
+      },
+      "validation": {
+        "source": "passed",
+        "license": "passed",
+        "visual_review": "adapted_preview_available_not_user_approved",
+        "editable": "passed",
+        "export": "passed",
+        "inbox": "not_started",
+        "browser_desktop": "passed",
+        "browser_mobile": "passed",
+        "evidence": "validation/browser-report.json",
+        "html_size_budget": "passed"
+      },
+      "photo_count": 0,
+      "has_hero_background": false,
+      "adapted_sha256": "db9596cd870c5f9b5a3f07f68e9bb153f40b828fde52564162dbdf5dfdb662f0"
+    },
+    {
+      "id": "cl-25",
+      "title": {
+        "en": "Fresh from the product team",
+        "zh-CN": "产品更新发布"
+      },
+      "purpose": "launch",
+      "industry": {
+        "en": "SaaS / Product",
+        "zh-CN": "软件／产品"
+      },
+      "layout": {
+        "en": "Release hero, feature pair and changelog",
+        "zh-CN": "更新主图、双列功能与变更摘要"
+      },
+      "content_slots": 31,
+      "accent": "#b15f43",
+      "cover": "/assets/work.jpg",
+      "source_html": "/templates/colorlib/25/source.html",
+      "html": "/templates/colorlib/25/adapted.html",
+      "source": {
+        "repository": "ColorlibHQ/email-templates",
+        "commit": "3018557fe943fb1c3e3367aa52d39b2fca44f725",
+        "path": "25/index.html",
+        "url": "https://github.com/ColorlibHQ/email-templates/blob/3018557fe943fb1c3e3367aa52d39b2fca44f725/25/index.html",
+        "sha256": "64e8982d727e10d6c8a93e4873ae62150b43c9551b9b48aa2291d773d698e250",
+        "git_blob_sha": "82c7537d452a719c919ccd747010b61ee9134c7d",
+        "license": "MIT",
+        "license_path": "/templates/colorlib/LICENSE-MIT"
+      },
+      "is_demo": true,
+      "stage": "editing_trial_verified",
+      "adaptation": {
+        "en": "Original source retained. External images replaced with credited demonstration photography; sample marks replace source logos. Original structure and sample copy retained for editing trials; links use explicit placeholders. Review all facts and replace sample content before use.",
+        "zh-CN": "保留原始源码；外部图片替换为有来源记录的示意照片，标识替换为示意图。保留原结构及示例文案用于编辑验证，链接使用明确占位。使用前需核对事实并替换示例内容。"
+      },
+      "validation": {
+        "source": "passed",
+        "license": "passed",
+        "visual_review": "adapted_preview_available_not_user_approved",
+        "editable": "passed",
+        "export": "passed",
+        "inbox": "not_started",
+        "browser_desktop": "passed",
+        "browser_mobile": "passed",
+        "evidence": "validation/browser-report.json",
+        "html_size_budget": "passed"
+      },
+      "photo_count": 1,
+      "has_hero_background": false,
+      "adapted_sha256": "5a0621e3052901f96a60732be0b5542f3daa971f672c571ce64c97f5d5f51259"
+    },
+    {
+      "id": "cl-26",
+      "title": {
+        "en": "Save your place",
+        "zh-CN": "品牌活动邀请"
+      },
+      "purpose": "event",
+      "industry": {
+        "en": "Events / Creative",
+        "zh-CN": "活动／创意"
+      },
+      "layout": {
+        "en": "Poster-style invitation with event information",
+        "zh-CN": "海报式邀请与活动资料"
+      },
+      "content_slots": 42,
+      "accent": "#634fb2",
+      "cover": "/assets/interior.jpg",
+      "source_html": "/templates/colorlib/26/source.html",
+      "html": "/templates/colorlib/26/adapted.html",
+      "source": {
+        "repository": "ColorlibHQ/email-templates",
+        "commit": "3018557fe943fb1c3e3367aa52d39b2fca44f725",
+        "path": "26/index.html",
+        "url": "https://github.com/ColorlibHQ/email-templates/blob/3018557fe943fb1c3e3367aa52d39b2fca44f725/26/index.html",
+        "sha256": "c74387129e5975a18a38e9680c540663ca5b532292853c0b277b219f59d9f899",
+        "git_blob_sha": "206e82c5849a13d9c90655ed2d80d26e6e9539b9",
+        "license": "MIT",
+        "license_path": "/templates/colorlib/LICENSE-MIT"
+      },
+      "is_demo": true,
+      "stage": "editing_trial_verified",
+      "adaptation": {
+        "en": "Original source retained. External images replaced with credited demonstration photography; sample marks replace source logos. Original structure and sample copy retained for editing trials; links use explicit placeholders. Review all facts and replace sample content before use.",
+        "zh-CN": "保留原始源码；外部图片替换为有来源记录的示意照片，标识替换为示意图。保留原结构及示例文案用于编辑验证，链接使用明确占位。使用前需核对事实并替换示例内容。"
+      },
+      "validation": {
+        "source": "passed",
+        "license": "passed",
+        "visual_review": "adapted_preview_available_not_user_approved",
+        "editable": "passed",
+        "export": "passed",
+        "inbox": "not_started",
+        "browser_desktop": "passed",
+        "browser_mobile": "passed",
+        "evidence": "validation/browser-report.json",
+        "html_size_budget": "passed"
+      },
+      "photo_count": 0,
+      "has_hero_background": false,
+      "adapted_sha256": "bbe0e9fb24f32dadaa84ace7a1bbf50af58b1f9cd5ea2efd00d0a2071d3e1b2a"
+    },
+    {
+      "id": "cl-28",
+      "title": {
+        "en": "The community edition",
+        "zh-CN": "社区文字简报"
+      },
+      "purpose": "newsletter",
+      "industry": {
+        "en": "Community / Media",
+        "zh-CN": "社区／媒体"
+      },
+      "layout": {
+        "en": "Text digest, paired stories and discussion prompts",
+        "zh-CN": "文字摘要、并列文章与讨论入口"
+      },
+      "content_slots": 46,
+      "accent": "#148295",
+      "cover": "/assets/coffee.jpg",
+      "source_html": "/templates/colorlib/28/source.html",
+      "html": "/templates/colorlib/28/adapted.html",
+      "source": {
+        "repository": "ColorlibHQ/email-templates",
+        "commit": "3018557fe943fb1c3e3367aa52d39b2fca44f725",
+        "path": "28/index.html",
+        "url": "https://github.com/ColorlibHQ/email-templates/blob/3018557fe943fb1c3e3367aa52d39b2fca44f725/28/index.html",
+        "sha256": "17965c7202a3e0a07aa3433c3e049f934f1b744affe43b1e2683cef72e8ba837",
+        "git_blob_sha": "843923100b2fac9d50570ee142dd786a73d309ad",
+        "license": "MIT",
+        "license_path": "/templates/colorlib/LICENSE-MIT"
+      },
+      "is_demo": true,
+      "stage": "editing_trial_verified",
+      "adaptation": {
+        "en": "Original source retained. External images replaced with credited demonstration photography; sample marks replace source logos. Original structure and sample copy retained for editing trials; links use explicit placeholders. Review all facts and replace sample content before use.",
+        "zh-CN": "保留原始源码；外部图片替换为有来源记录的示意照片，标识替换为示意图。保留原结构及示例文案用于编辑验证，链接使用明确占位。使用前需核对事实并替换示例内容。"
+      },
+      "validation": {
+        "source": "passed",
+        "license": "passed",
+        "visual_review": "adapted_preview_available_not_user_approved",
+        "editable": "passed",
+        "export": "passed",
+        "inbox": "not_started",
+        "browser_desktop": "passed",
+        "browser_mobile": "passed",
+        "evidence": "validation/browser-report.json",
+        "html_size_budget": "passed"
+      },
+      "photo_count": 0,
+      "has_hero_background": false,
+      "adapted_sha256": "729585c077faa48cc082b1ce2ccdc0497905289e8580df2ce4dd8bcec3d06993"
+    },
+    {
+      "id": "mt-05",
+      "title": {
+        "en": "Still worth a closer look",
+        "zh-CN": "购物车价值提醒"
+      },
+      "purpose": "recovery",
+      "industry": {
+        "en": "Ecommerce / Retail",
+        "zh-CN": "电商／零售"
+      },
+      "layout": {
+        "en": "Cart item and product benefit sequence",
+        "zh-CN": "购物车商品与优势说明"
+      },
+      "content_slots": 35,
+      "accent": "#715eb3",
+      "cover": "/assets/fashion.jpg",
+      "source_html": "/templates/mailteorite/html/abandoned-cart/01-cart-recovery-benefits.html",
+      "html": "/templates/mailteorite/html/abandoned-cart/01-cart-recovery-benefits.adapted.html",
+      "source": {
+        "repository": "Mailteorite/mjml-email-templates",
+        "commit": "79d0e3a132c9fc901444d183801dc9a3c77da94e",
+        "path": "html/abandoned-cart/01-cart-recovery-benefits.html",
+        "url": "https://github.com/Mailteorite/mjml-email-templates/blob/79d0e3a132c9fc901444d183801dc9a3c77da94e/html/abandoned-cart/01-cart-recovery-benefits.html",
+        "sha256": "95229be198f379a6cc83e86011d3cfc82d4c484ac78a5a9ebc1eb048a7b27442",
+        "git_blob_sha": "b5443a0e1f18d0930a71ec914b57369eef7d792b",
+        "license": "MIT",
+        "license_path": "/templates/mailteorite/LICENSE"
+      },
+      "is_demo": true,
+      "stage": "editing_trial_verified",
+      "adaptation": {
+        "en": "Original source retained. External images replaced with credited demonstration photography; sample marks replace source logos. Original structure and sample copy retained for editing trials; links use explicit placeholders. Review all facts and replace sample content before use.",
+        "zh-CN": "保留原始源码；外部图片替换为有来源记录的示意照片，标识替换为示意图。保留原结构及示例文案用于编辑验证，链接使用明确占位。使用前需核对事实并替换示例内容。"
+      },
+      "validation": {
+        "source": "passed",
+        "license": "passed",
+        "visual_review": "adapted_preview_available_not_user_approved",
+        "editable": "passed",
+        "export": "passed",
+        "inbox": "not_started",
+        "browser_desktop": "passed",
+        "browser_mobile": "passed",
+        "evidence": "validation/browser-report.json",
+        "html_size_budget": "passed"
+      },
+      "photo_count": 1,
+      "has_hero_background": false,
+      "adapted_sha256": "65f1178c2abe9b586dffde0e34ded48f9670dbc0e9a9e1a6707a375f9c9b9902"
+    },
+    {
+      "id": "mt-06",
+      "title": {
+        "en": "Confirm your account",
+        "zh-CN": "账户安全验证"
+      },
+      "purpose": "notice",
+      "industry": {
+        "en": "Apps / Security",
+        "zh-CN": "应用／安全"
+      },
+      "layout": {
+        "en": "Verification card with a security explanation",
+        "zh-CN": "验证卡片与安全说明"
+      },
+      "content_slots": 21,
+      "accent": "#715eb3",
+      "cover": "/assets/work.jpg",
+      "source_html": "/templates/mailteorite/html/account-activation/02-email-verification-security.html",
+      "html": "/templates/mailteorite/html/account-activation/02-email-verification-security.adapted.html",
+      "source": {
+        "repository": "Mailteorite/mjml-email-templates",
+        "commit": "79d0e3a132c9fc901444d183801dc9a3c77da94e",
+        "path": "html/account-activation/02-email-verification-security.html",
+        "url": "https://github.com/Mailteorite/mjml-email-templates/blob/79d0e3a132c9fc901444d183801dc9a3c77da94e/html/account-activation/02-email-verification-security.html",
+        "sha256": "eb84cee4f2de8052c8da9fc7921d1d4cabf64bfac9ba955d12da375d21220b67",
+        "git_blob_sha": "8ac157c39de526366c368db8f92d5668d7bf788c",
+        "license": "MIT",
+        "license_path": "/templates/mailteorite/LICENSE"
+      },
+      "is_demo": true,
+      "stage": "editing_trial_verified",
+      "adaptation": {
+        "en": "Original source retained. External images replaced with credited demonstration photography; sample marks replace source logos. Original structure and sample copy retained for editing trials; links use explicit placeholders. Review all facts and replace sample content before use.",
+        "zh-CN": "保留原始源码；外部图片替换为有来源记录的示意照片，标识替换为示意图。保留原结构及示例文案用于编辑验证，链接使用明确占位。使用前需核对事实并替换示例内容。"
+      },
+      "validation": {
+        "source": "passed",
+        "license": "passed",
+        "visual_review": "adapted_preview_available_not_user_approved",
+        "editable": "passed",
+        "export": "passed",
+        "inbox": "not_started",
+        "browser_desktop": "passed",
+        "browser_mobile": "passed",
+        "evidence": "validation/browser-report.json",
+        "html_size_budget": "passed"
+      },
+      "photo_count": 1,
+      "has_hero_background": false,
+      "adapted_sha256": "6e4584c093248d6f0bbd5191fa3c28318da31a8d1f64d659062bd1dfd4a7385e"
+    },
+    {
+      "id": "mt-07",
+      "title": {
+        "en": "Thanks for joining us",
+        "zh-CN": "活动感谢与反馈"
+      },
+      "purpose": "lifecycle",
+      "industry": {
+        "en": "Education / Events",
+        "zh-CN": "教育／活动"
+      },
+      "layout": {
+        "en": "Thank-you note, feedback action and next content",
+        "zh-CN": "感谢信、反馈按钮与后续内容"
+      },
+      "content_slots": 19,
+      "accent": "#715eb3",
+      "cover": "/assets/interior.jpg",
+      "source_html": "/templates/mailteorite/html/feedback/01-webinar-thank-you-review.html",
+      "html": "/templates/mailteorite/html/feedback/01-webinar-thank-you-review.adapted.html",
+      "source": {
+        "repository": "Mailteorite/mjml-email-templates",
+        "commit": "79d0e3a132c9fc901444d183801dc9a3c77da94e",
+        "path": "html/feedback/01-webinar-thank-you-review.html",
+        "url": "https://github.com/Mailteorite/mjml-email-templates/blob/79d0e3a132c9fc901444d183801dc9a3c77da94e/html/feedback/01-webinar-thank-you-review.html",
+        "sha256": "2ffa2dfa5e604a2b1721341ca6247cc63fe9c155bec278fe285152e572b79014",
+        "git_blob_sha": "a1f455226cb3eb2c285fe2f186e5c52ceed98bc7",
+        "license": "MIT",
+        "license_path": "/templates/mailteorite/LICENSE"
+      },
+      "is_demo": true,
+      "stage": "editing_trial_verified",
+      "adaptation": {
+        "en": "Original source retained. External images replaced with credited demonstration photography; sample marks replace source logos. Original structure and sample copy retained for editing trials; links use explicit placeholders. Review all facts and replace sample content before use.",
+        "zh-CN": "保留原始源码；外部图片替换为有来源记录的示意照片，标识替换为示意图。保留原结构及示例文案用于编辑验证，链接使用明确占位。使用前需核对事实并替换示例内容。"
+      },
+      "validation": {
+        "source": "passed",
+        "license": "passed",
+        "visual_review": "adapted_preview_available_not_user_approved",
+        "editable": "passed",
+        "export": "passed",
+        "inbox": "not_started",
+        "browser_desktop": "passed",
+        "browser_mobile": "passed",
+        "evidence": "validation/browser-report.json",
+        "html_size_budget": "passed"
+      },
+      "photo_count": 1,
+      "has_hero_background": false,
+      "adapted_sha256": "c7c9f1a9448f8aae90161ffaf5c9b1e4a80c8082ab0a437026ac886c05e9998b"
+    },
+    {
+      "id": "mt-08",
+      "title": {
+        "en": "Ideas for a better week",
+        "zh-CN": "效率技巧通讯"
+      },
+      "purpose": "newsletter",
+      "industry": {
+        "en": "Education / Productivity",
+        "zh-CN": "教育／效率"
+      },
+      "layout": {
+        "en": "Grouped practical tips and supporting resources",
+        "zh-CN": "分组实用技巧与延伸资源"
+      },
+      "content_slots": 30,
+      "accent": "#715eb3",
+      "cover": "/assets/work.jpg",
+      "source_html": "/templates/mailteorite/html/newsletter/02-newsletter-productivity-tips.html",
+      "html": "/templates/mailteorite/html/newsletter/02-newsletter-productivity-tips.adapted.html",
+      "source": {
+        "repository": "Mailteorite/mjml-email-templates",
+        "commit": "79d0e3a132c9fc901444d183801dc9a3c77da94e",
+        "path": "html/newsletter/02-newsletter-productivity-tips.html",
+        "url": "https://github.com/Mailteorite/mjml-email-templates/blob/79d0e3a132c9fc901444d183801dc9a3c77da94e/html/newsletter/02-newsletter-productivity-tips.html",
+        "sha256": "9c53e1a9f8ba4acbe33e288d3d957bd62c5ee364151eecc7575d5c87d1527313",
+        "git_blob_sha": "2625e35010cc1acb0772427aea010fa22f66b164",
+        "license": "MIT",
+        "license_path": "/templates/mailteorite/LICENSE"
+      },
+      "is_demo": true,
+      "stage": "editing_trial_verified",
+      "adaptation": {
+        "en": "Original source retained. External images replaced with credited demonstration photography; sample marks replace source logos. Original structure and sample copy retained for editing trials; links use explicit placeholders. Review all facts and replace sample content before use.",
+        "zh-CN": "保留原始源码；外部图片替换为有来源记录的示意照片，标识替换为示意图。保留原结构及示例文案用于编辑验证，链接使用明确占位。使用前需核对事实并替换示例内容。"
+      },
+      "validation": {
+        "source": "passed",
+        "license": "passed",
+        "visual_review": "adapted_preview_available_not_user_approved",
+        "editable": "passed",
+        "export": "passed",
+        "inbox": "not_started",
+        "browser_desktop": "passed",
+        "browser_mobile": "passed",
+        "evidence": "validation/browser-report.json",
+        "html_size_budget": "passed"
+      },
+      "photo_count": 2,
+      "has_hero_background": false,
+      "adapted_sha256": "c1141dd143814fc493114e4926ff905817d56588fdf136316ccdecf8eefced69"
+    },
+    {
+      "id": "mt-09",
+      "title": {
+        "en": "Meet the latest addition",
+        "zh-CN": "单品新品上市"
+      },
+      "purpose": "launch",
+      "industry": {
+        "en": "Food / Retail",
+        "zh-CN": "餐饮／零售"
+      },
+      "layout": {
+        "en": "Single-product launch and ingredient story",
+        "zh-CN": "单品发布与产品细节叙事"
+      },
+      "content_slots": 12,
+      "accent": "#715eb3",
+      "cover": "/assets/food.jpg",
+      "source_html": "/templates/mailteorite/html/product-launch/01-new-flavor-simple.html",
+      "html": "/templates/mailteorite/html/product-launch/01-new-flavor-simple.adapted.html",
+      "source": {
+        "repository": "Mailteorite/mjml-email-templates",
+        "commit": "79d0e3a132c9fc901444d183801dc9a3c77da94e",
+        "path": "html/product-launch/01-new-flavor-simple.html",
+        "url": "https://github.com/Mailteorite/mjml-email-templates/blob/79d0e3a132c9fc901444d183801dc9a3c77da94e/html/product-launch/01-new-flavor-simple.html",
+        "sha256": "1ffac540c794420219a3e45e930738ec75150174774a8800b668c2456ac1b198",
+        "git_blob_sha": "527247749de3fbaaf7a744c03f815b1d53f7f49e",
+        "license": "MIT",
+        "license_path": "/templates/mailteorite/LICENSE"
+      },
+      "is_demo": true,
+      "stage": "editing_trial_verified",
+      "adaptation": {
+        "en": "Original source retained. External images replaced with credited demonstration photography; sample marks replace source logos. Original structure and sample copy retained for editing trials; links use explicit placeholders. Review all facts and replace sample content before use.",
+        "zh-CN": "保留原始源码；外部图片替换为有来源记录的示意照片，标识替换为示意图。保留原结构及示例文案用于编辑验证，链接使用明确占位。使用前需核对事实并替换示例内容。"
+      },
+      "validation": {
+        "source": "passed",
+        "license": "passed",
+        "visual_review": "adapted_preview_available_not_user_approved",
+        "editable": "passed",
+        "export": "passed",
+        "inbox": "not_started",
+        "browser_desktop": "passed",
+        "browser_mobile": "passed",
+        "evidence": "validation/browser-report.json",
+        "html_size_budget": "passed"
+      },
+      "photo_count": 1,
+      "has_hero_background": false,
+      "adapted_sha256": "31a16c36b4dd899baa6732596552d4f53d14e3591cf4d411d46c238341edde75"
+    },
+    {
+      "id": "mt-10",
+      "title": {
+        "en": "How did we do?",
+        "zh-CN": "收货后评价邀请"
+      },
+      "purpose": "lifecycle",
+      "industry": {
+        "en": "Ecommerce / Feedback",
+        "zh-CN": "电商／反馈"
+      },
+      "layout": {
+        "en": "Delivered-item recap and a review request",
+        "zh-CN": "收货商品摘要与评价邀请"
+      },
+      "content_slots": 17,
+      "accent": "#715eb3",
+      "cover": "/assets/fashion.jpg",
+      "source_html": "/templates/mailteorite/html/receipt-invoice/01-review-request-post-delivery.html",
+      "html": "/templates/mailteorite/html/receipt-invoice/01-review-request-post-delivery.adapted.html",
+      "source": {
+        "repository": "Mailteorite/mjml-email-templates",
+        "commit": "79d0e3a132c9fc901444d183801dc9a3c77da94e",
+        "path": "html/receipt-invoice/01-review-request-post-delivery.html",
+        "url": "https://github.com/Mailteorite/mjml-email-templates/blob/79d0e3a132c9fc901444d183801dc9a3c77da94e/html/receipt-invoice/01-review-request-post-delivery.html",
+        "sha256": "968ac243fcdbb271c468f0c7497b6e3167bfb2f6bccb894105e622a3b2e9b1fd",
+        "git_blob_sha": "0ba90d1f66a1a59d65a8753835ffac1e0e847749",
+        "license": "MIT",
+        "license_path": "/templates/mailteorite/LICENSE"
+      },
+      "is_demo": true,
+      "stage": "editing_trial_verified",
+      "adaptation": {
+        "en": "Original source retained. External images replaced with credited demonstration photography; sample marks replace source logos. Original structure and sample copy retained for editing trials; links use explicit placeholders. Review all facts and replace sample content before use.",
+        "zh-CN": "保留原始源码；外部图片替换为有来源记录的示意照片，标识替换为示意图。保留原结构及示例文案用于编辑验证，链接使用明确占位。使用前需核对事实并替换示例内容。"
+      },
+      "validation": {
+        "source": "passed",
+        "license": "passed",
+        "visual_review": "adapted_preview_available_not_user_approved",
+        "editable": "passed",
+        "export": "passed",
+        "inbox": "not_started",
+        "browser_desktop": "passed",
+        "browser_mobile": "passed",
+        "evidence": "validation/browser-report.json",
+        "html_size_budget": "passed"
+      },
+      "photo_count": 2,
+      "has_hero_background": false,
+      "adapted_sha256": "0405e1b939f18866e10b20334ef5f11a4d0af569970f2853c216c2c134f5b071"
+    },
+    {
+      "id": "mt-11",
+      "title": {
+        "en": "Shall we stay in touch?",
+        "zh-CN": "订阅偏好确认"
+      },
+      "purpose": "recovery",
+      "industry": {
+        "en": "Media / Subscription",
+        "zh-CN": "媒体／订阅"
+      },
+      "layout": {
+        "en": "Short subscription-choice letter",
+        "zh-CN": "短篇订阅选择信"
+      },
+      "content_slots": 17,
+      "accent": "#715eb3",
+      "cover": "/assets/interior.jpg",
+      "source_html": "/templates/mailteorite/html/reengagement/01-breakup-final.html",
+      "html": "/templates/mailteorite/html/reengagement/01-breakup-final.adapted.html",
+      "source": {
+        "repository": "Mailteorite/mjml-email-templates",
+        "commit": "79d0e3a132c9fc901444d183801dc9a3c77da94e",
+        "path": "html/reengagement/01-breakup-final.html",
+        "url": "https://github.com/Mailteorite/mjml-email-templates/blob/79d0e3a132c9fc901444d183801dc9a3c77da94e/html/reengagement/01-breakup-final.html",
+        "sha256": "58bcdcb4e308d23a33f493fcdd3f2f5e49889beffdc12283438d05464b5ac66f",
+        "git_blob_sha": "424f249405ef8e8558cc6180ed105caf2dab1e05",
+        "license": "MIT",
+        "license_path": "/templates/mailteorite/LICENSE"
+      },
+      "is_demo": true,
+      "stage": "editing_trial_verified",
+      "adaptation": {
+        "en": "Original source retained. External images replaced with credited demonstration photography; sample marks replace source logos. Original structure and sample copy retained for editing trials; links use explicit placeholders. Review all facts and replace sample content before use.",
+        "zh-CN": "保留原始源码；外部图片替换为有来源记录的示意照片，标识替换为示意图。保留原结构及示例文案用于编辑验证，链接使用明确占位。使用前需核对事实并替换示例内容。"
+      },
+      "validation": {
+        "source": "passed",
+        "license": "passed",
+        "visual_review": "adapted_preview_available_not_user_approved",
+        "editable": "passed",
+        "export": "passed",
+        "inbox": "not_started",
+        "browser_desktop": "passed",
+        "browser_mobile": "passed",
+        "evidence": "validation/browser-report.json",
+        "html_size_budget": "passed"
+      },
+      "photo_count": 2,
+      "has_hero_background": false,
+      "adapted_sha256": "50c43660e9eda362aec4c6c98d51a5e945dc00b32ec03a2473b01b59f57ef2ae"
+    },
+    {
+      "id": "mt-12",
+      "title": {
+        "en": "Help shape what comes next",
+        "zh-CN": "用户意见召回"
+      },
+      "purpose": "recovery",
+      "industry": {
+        "en": "Community / Feedback",
+        "zh-CN": "社区／反馈"
+      },
+      "layout": {
+        "en": "Feedback choices followed by an update",
+        "zh-CN": "意见选项与更新摘要"
+      },
+      "content_slots": 19,
+      "accent": "#715eb3",
+      "cover": "/assets/coffee.jpg",
+      "source_html": "/templates/mailteorite/html/reengagement/03-win-back-poll-feedback.html",
+      "html": "/templates/mailteorite/html/reengagement/03-win-back-poll-feedback.adapted.html",
+      "source": {
+        "repository": "Mailteorite/mjml-email-templates",
+        "commit": "79d0e3a132c9fc901444d183801dc9a3c77da94e",
+        "path": "html/reengagement/03-win-back-poll-feedback.html",
+        "url": "https://github.com/Mailteorite/mjml-email-templates/blob/79d0e3a132c9fc901444d183801dc9a3c77da94e/html/reengagement/03-win-back-poll-feedback.html",
+        "sha256": "6a9abb63b0110dae74281dc1668aff2c7dfb5594c5935fa2c9fc8b7256dfe91e",
+        "git_blob_sha": "8db7cdbfbd8a37e6895f72bd8ff5d85404dbf875",
+        "license": "MIT",
+        "license_path": "/templates/mailteorite/LICENSE"
+      },
+      "is_demo": true,
+      "stage": "editing_trial_verified",
+      "adaptation": {
+        "en": "Original source retained. External images replaced with credited demonstration photography; sample marks replace source logos. Original structure and sample copy retained for editing trials; links use explicit placeholders. Review all facts and replace sample content before use.",
+        "zh-CN": "保留原始源码；外部图片替换为有来源记录的示意照片，标识替换为示意图。保留原结构及示例文案用于编辑验证，链接使用明确占位。使用前需核对事实并替换示例内容。"
+      },
+      "validation": {
+        "source": "passed",
+        "license": "passed",
+        "visual_review": "adapted_preview_available_not_user_approved",
+        "editable": "passed",
+        "export": "passed",
+        "inbox": "not_started",
+        "browser_desktop": "passed",
+        "browser_mobile": "passed",
+        "evidence": "validation/browser-report.json",
+        "html_size_budget": "passed"
+      },
+      "photo_count": 1,
+      "has_hero_background": false,
+      "adapted_sha256": "6e55c07d86fc1f4bf6bd8456c12e2dea0e369a9c96fbebf3829968b6ac462615"
+    },
+    {
+      "id": "mt-13",
+      "title": {
+        "en": "Your delivery update",
+        "zh-CN": "物流进度通知"
+      },
+      "purpose": "notice",
+      "industry": {
+        "en": "Ecommerce / Delivery",
+        "zh-CN": "电商／物流"
+      },
+      "layout": {
+        "en": "Shipment status, tracking and order detail",
+        "zh-CN": "物流状态、追踪与订单资料"
+      },
+      "content_slots": 19,
+      "accent": "#715eb3",
+      "cover": "/assets/fashion.jpg",
+      "source_html": "/templates/mailteorite/html/shipping-update/01-card-shipped.html",
+      "html": "/templates/mailteorite/html/shipping-update/01-card-shipped.adapted.html",
+      "source": {
+        "repository": "Mailteorite/mjml-email-templates",
+        "commit": "79d0e3a132c9fc901444d183801dc9a3c77da94e",
+        "path": "html/shipping-update/01-card-shipped.html",
+        "url": "https://github.com/Mailteorite/mjml-email-templates/blob/79d0e3a132c9fc901444d183801dc9a3c77da94e/html/shipping-update/01-card-shipped.html",
+        "sha256": "a1000151c585f9f57df2d6ef126eff96ebf6bef9e5edd5b50c31eb2b256993bb",
+        "git_blob_sha": "7c0147f732a478f5356aee2b5d54e02ac24c7ba5",
+        "license": "MIT",
+        "license_path": "/templates/mailteorite/LICENSE"
+      },
+      "is_demo": true,
+      "stage": "editing_trial_verified",
+      "adaptation": {
+        "en": "Original source retained. External images replaced with credited demonstration photography; sample marks replace source logos. Original structure and sample copy retained for editing trials; links use explicit placeholders. Review all facts and replace sample content before use.",
+        "zh-CN": "保留原始源码；外部图片替换为有来源记录的示意照片，标识替换为示意图。保留原结构及示例文案用于编辑验证，链接使用明确占位。使用前需核对事实并替换示例内容。"
+      },
+      "validation": {
+        "source": "passed",
+        "license": "passed",
+        "visual_review": "adapted_preview_available_not_user_approved",
+        "editable": "passed",
+        "export": "passed",
+        "inbox": "not_started",
+        "browser_desktop": "passed",
+        "browser_mobile": "passed",
+        "evidence": "validation/browser-report.json",
+        "html_size_budget": "passed"
+      },
+      "photo_count": 2,
+      "has_hero_background": false,
+      "adapted_sha256": "53890caf465cb8e1810a51a5434f145b42619cb787b35b9c65bc26af09d5ae5f"
+    },
+    {
+      "id": "mt-14",
+      "title": {
+        "en": "Complete the experience",
+        "zh-CN": "加购与搭配推荐"
+      },
+      "purpose": "promotion",
+      "industry": {
+        "en": "Ecommerce / Membership",
+        "zh-CN": "电商／会员"
+      },
+      "layout": {
+        "en": "Order add-on, savings summary and product pair",
+        "zh-CN": "订单加购、优惠摘要与商品组合"
+      },
+      "content_slots": 22,
+      "accent": "#715eb3",
+      "cover": "/assets/fashion.jpg",
+      "source_html": "/templates/mailteorite/html/upsell/01-order-bump-discount.html",
+      "html": "/templates/mailteorite/html/upsell/01-order-bump-discount.adapted.html",
+      "source": {
+        "repository": "Mailteorite/mjml-email-templates",
+        "commit": "79d0e3a132c9fc901444d183801dc9a3c77da94e",
+        "path": "html/upsell/01-order-bump-discount.html",
+        "url": "https://github.com/Mailteorite/mjml-email-templates/blob/79d0e3a132c9fc901444d183801dc9a3c77da94e/html/upsell/01-order-bump-discount.html",
+        "sha256": "6b4b9ff7e8432136de86e15a410a8472fdac8715a0b3b819c8f70e12d958d1dc",
+        "git_blob_sha": "a7e5369aab5237f3b4a7135a48ccbd527bfacbd1",
+        "license": "MIT",
+        "license_path": "/templates/mailteorite/LICENSE"
+      },
+      "is_demo": true,
+      "stage": "editing_trial_verified",
+      "adaptation": {
+        "en": "Original source retained. External images replaced with credited demonstration photography; sample marks replace source logos. Original structure and sample copy retained for editing trials; links use explicit placeholders. Review all facts and replace sample content before use.",
+        "zh-CN": "保留原始源码；外部图片替换为有来源记录的示意照片，标识替换为示意图。保留原结构及示例文案用于编辑验证，链接使用明确占位。使用前需核对事实并替换示例内容。"
+      },
+      "validation": {
+        "source": "passed",
+        "license": "passed",
+        "visual_review": "adapted_preview_available_not_user_approved",
+        "editable": "passed",
+        "export": "passed",
+        "inbox": "not_started",
+        "browser_desktop": "passed",
+        "browser_mobile": "passed",
+        "evidence": "validation/browser-report.json",
+        "html_size_budget": "passed"
+      },
+      "photo_count": 2,
+      "has_hero_background": false,
+      "adapted_sha256": "aa6b32f5beb3ce1df929286c6edb462c52085e95a4dd5ee24511ef238129d033"
     }
   ]
 }

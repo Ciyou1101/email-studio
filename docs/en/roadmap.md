@@ -2,7 +2,7 @@
 
 [简体中文](../zh-CN/roadmap.md)
 
-Foundation documents are complete. A local editing prototype with 12 source-backed demonstration templates now exercises the first milestone and parts of the internal-editor milestone. This does not complete team deployment, AI integration, the 40–60-template curation target, or inbox validation. See implementation-notes.md and the validation reports for evidence.
+The local prototype now includes brief-first creation, reusable brand profiles, 40 source-backed demonstration designs, manual editing and optional server-side model adapters. Model requests are fixture-tested; live provider validation, real internal campaign approval, team deployment and inbox validation remain separate work. See the assistant workflow and validation reports.
 
 | Milestone | Deliverable | Exit evidence |
 | --- | --- | --- |
@@ -21,7 +21,7 @@ Template curation and editor trials can proceed together. Prove a few different 
 - Mature full-template source is the redesign starting point.
 - Manual and AI changes share a canonical document; preview and export share a layout source.
 - Bilingual documentation and UI; campaign language is separate.
-- Editor stack, hosting, storage, internal authentication and AI provider remain implementation decisions. No account or paid service is provisioned by these plans.
+- GrapesJS and browser-local storage are used for this trial. Hosting, internal authentication, shared storage and the live model provider remain implementation decisions. No account or paid service is provisioned by these plans.
 
 ## Product measures
 
