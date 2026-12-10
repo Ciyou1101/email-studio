@@ -36,6 +36,10 @@ Browser tests start and stop their own local server. On Linux they use the insta
 
 Template regeneration is optional: `python -m pip install -r requirements-curation.txt` then `python scripts/import_templates.py`. The script preserves original files, regenerates demonstration adaptations, and preserves validation only when both source and adaptation hashes match; changed output resets its adaptation evidence and requires browser validation.
 
+## If loading or saving stalls
+
+The gallery loads independently from drafts and individual previews. If another tab blocks a database upgrade or browser storage is unavailable, a visible session-only notice appears; editing and project export remain available. Close old app tabs, then select **Retry local saving** to persist session changes and recover existing drafts. Do not clear browser data. Export a project JSON before closing a session-only tab. Regression evidence: [loading report](validation/loading-report.json). Run `npm run test:loading` to verify blocked upgrades, denied storage and hanging previews.
+
 ## Before sending an exported email
 
 All initial templates contain sample content, including example offers, names and other facts. Replace these with confirmed campaign content. The ZIP contains relative local images and license/credit records. Upload images to an HTTPS host, replace image and CTA/unsubscribe placeholders, then import into the intended sending platform and test real inboxes. A browser export is not a compatibility certification. Long source designs may exceed the 100 KB review budget and should be shortened before use. Original source typography and compatibility branches are retained where the editor supports them; changes still need platform/inbox testing.

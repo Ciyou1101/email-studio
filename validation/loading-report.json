@@ -1,0 +1,21 @@
+{
+  "checks": [
+    {
+      "name": "old v1 tab cannot block gallery; session edits recover without deleting legacy drafts",
+      "status": "passed"
+    },
+    {
+      "name": "denied IndexedDB still permits rules drafting and editable project export with a session-only notice",
+      "status": "passed"
+    },
+    {
+      "name": "one hanging preview does not delay the gallery and gets a bounded failure message",
+      "status": "passed"
+    },
+    {
+      "name": "an IndexedDB open request with no events times out into session mode",
+      "status": "passed"
+    }
+  ],
+  "actualInboxTested": false
+}

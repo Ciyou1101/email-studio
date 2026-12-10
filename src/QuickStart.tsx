@@ -4,6 +4,7 @@ import type { BrandProfile, CampaignBrief, Lang, Template } from './types';
 import { briefPurposes, normalizeBrief, recommendTemplates } from './assistant-core.mjs';
 import { api, composeDraft } from './assistant';
 import type { AssistantStatus } from './assistant';
+import { fetchWithTimeout } from './loading';
 import { listBrands, saveBrand } from './storage';
 const purposeNames:Record<string,[string,string]>={welcome:['新用户欢迎','Welcome'],promotion:['优惠促销','Promotion'],launch:['新品发布','Launch'],event:['活动邀请','Event'],recovery:['用户召回','Winback'],newsletter:['内容通讯','Newsletter'],service:['服务推广','Service'],notice:['事务通知','Notice'],lifecycle:['生日／周年','Lifecycle']};
 export type PreparedDraft={html:string;brief:CampaignBrief;subject:string;preheader:string;generation:Awaited<ReturnType<typeof composeDraft>>['generation']};
@@ -18,7 +19,7 @@ export default function QuickStart({templates,lang,onClose,onCreate}:{templates:
   async function learn(){setBusy('site');setError('');try{const r=await api<Partial<CampaignBrief>&{cached:boolean}>('brand',{url:brief.website});setBrief(b=>({...b,brand:r.brand||b.brand,website:r.website||b.website,description:r.description||b.description,accent:r.accent||b.accent,logo:r.logo||b.logo,hero:r.hero||b.hero}));setSiteNote(en?'Website details loaded. Review the brand and images below; campaign facts still come from you.':'已读取官网资料，请核对品牌与素材；本次活动事实仍以你提供的信息为准。');}catch(e){setError(en?'The website could not be read. You can still enter the brand name and continue.':'暂时无法读取官网。可以填写品牌名称直接继续。');}finally{setBusy('');}}
   async function image(key:'logo'|'hero',file?:File){if(!file)return;if(file.size>1500000||!['image/png','image/jpeg','image/webp','image/gif'].includes(file.type)){setError(en?'Use a PNG/JPEG/WebP/GIF under 1.5 MB.':'请使用小于 1.5 MB 的 PNG／JPEG／WebP／GIF。');return;}const r=new FileReader();r.onload=()=>field(key,String(r.result));r.readAsDataURL(file);}
   async function create(){if(!selected)return;setBusy('draft');setError('');try{
-    const b=normalizeBrief(brief),source=selected.previewHtml||await fetch(selected.html).then(r=>r.text());
+    const b=normalizeBrief(brief),source=selected.previewHtml||await fetchWithTimeout(selected.html).then(r=>r.text());
     const result=await composeDraft(source||'',b,mode==='model');
     const profile:BrandProfile={id:profileId||crypto.randomUUID(),brand:b.brand,website:b.website,description:b.description,accent:b.accent,logo:b.logo,hero:b.hero,updatedAt:new Date().toISOString()};
     await saveBrand(profile);onCreate(selected,{...result,brief:b});

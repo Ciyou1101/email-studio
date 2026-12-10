@@ -6,12 +6,15 @@ import { deleteDraft, listDrafts } from './storage';
 import EditorWorkspace from './EditorWorkspace';
 import QuickStart from './QuickStart';
 import type { PreparedDraft } from './QuickStart';
+import StorageNotice from './StorageNotice';
+import { fetchWithTimeout } from './loading';
 import { assertSafeProject, matchesTemplate } from './core.mjs';
 
 export default function App() {
   const [lang, setLang] = useState<Lang>(() => localStorage.getItem('email-studio-language') === 'en' ? 'en' : 'zh-CN');
   const [templates, setTemplates] = useState<Template[]>([]);
   const [drafts, setDrafts] = useState<Draft[]>([]);
+  const [previewErrors,setPreviewErrors]=useState(0);
   const [error, setError] = useState(''); const [ready, setReady] = useState(false);
   const [view, setView] = useState<'gallery' | 'drafts'>('gallery');
   const [query, setQuery] = useState(''); const [purpose, setPurpose] = useState('all');
@@ -24,11 +27,13 @@ export default function App() {
   const load = async () => {
     try {
       setError('');
-      const response = await fetch('/catalog.json'); if (!response.ok) throw Error('Catalog unavailable');
-      const catalog = await response.json();
-      const templates = await Promise.all((catalog.templates as Template[]).map(async template => ({...template,previewHtml:await fetch(template.html).then(r=>r.text())})));
-      setTemplates(templates);
-      setDrafts(await listDrafts()); setReady(true);
+      const response=await fetchWithTimeout('/catalog.json');const catalog=await response.json();
+      const items=catalog.templates as Template[];setTemplates(items);setReady(true);setPreviewErrors(0);
+      void listDrafts().then(setDrafts).catch(()=>{});
+      void Promise.allSettled(items.map(async template=>{
+        try{const html=await fetchWithTimeout(template.html).then(r=>r.text());setTemplates(current=>current.map(t=>t.id===template.id?{...t,previewHtml:html}:t));}
+        catch{setPreviewErrors(n=>n+1);}
+      }));
     } catch (e) { setError(String(e)); }
   };
   useEffect(() => { void load(); }, []);
@@ -48,9 +53,9 @@ export default function App() {
     if (importRef.current) importRef.current.value = '';
   }
 
-  if (active) return <EditorWorkspace template={active.template} initialDraft={active.draft} prepared={active.prepared} lang={lang} onLanguage={changeLanguage} onBack={async () => { setActive(null); setDrafts(await listDrafts()); }} />;
+  if (active) return <><StorageNotice lang={lang} onRecovered={()=>{}}/><EditorWorkspace template={active.template} initialDraft={active.draft} prepared={active.prepared} lang={lang} onLanguage={changeLanguage} onBack={async () => { setActive(null); setDrafts(await listDrafts()); }} /></>;
 
-  return <div className="app-shell">
+  return <div className="app-shell"><StorageNotice lang={lang} onRecovered={()=>void listDrafts().then(setDrafts)}/>
     <aside className="sidebar">
       <a className="wordmark" href="#" onClick={e => { e.preventDefault(); setView('gallery'); }}><span className="brand-symbol"><Mail size={20} /></span>Email<span>studio</span><i /></a>
       <div className="workspace-label">{t('internal')}</div>
@@ -67,12 +72,13 @@ export default function App() {
         <div className="hero-row"><div><div className="eyebrow"><span/> EMAIL STUDIO / COLLECTION 001</div><h1>{(view === 'gallery' ? t('hero') : t('noDrafts')).split('\n').map((line, i) => <span key={i}>{line}<br/></span>)}</h1><p>{view === 'gallery' ? t('heroSub') : t('noDraftsSub')}</p></div><div className="hero-art" aria-hidden="true"><div className="art-envelope"><div className="art-paper"><span/><span/><b/></div><Mail size={95} strokeWidth={1}/></div><span className="art-star">✦</span><span className="art-ring"/></div></div>
         <div className="quick-banner"><div><strong>{lang==='en'?'Tell us the goal. Start with a complete draft.':'说清目标，先得到一封完整草稿。'}</strong><p>{lang==='en'?'Brand + purpose + campaign details. We select the template and fill the content.':'提供品牌、邮件目的和活动内容，自动选模板并填入内容。'}</p></div><button className="primary-button" onClick={()=>setQuickStart(true)} disabled={!ready}><Sparkles size={16}/>{lang==='en'?'Create an email':'新建邮件'}</button></div><div className="library-toolbar"><div className="search-box"><Search size={18}/><input aria-label={t('search')} placeholder={t('search')} value={query} onChange={e => setQuery(e.target.value)}/>{query && <button aria-label={t('clear')} onClick={() => setQuery('')}><X size={14}/></button>}</div><button className="secondary-button" onClick={() => importRef.current?.click()}><ArrowDownToLine size={16}/>{lang === 'en' ? 'Import project' : '导入项目'}</button><input type="file" accept="application/json,.json" hidden ref={importRef} onChange={e => void importProject(e.target.files?.[0])}/></div>
         {view === 'gallery' && <div className="filter-row">{purposes.map(p => <button key={p} className={purpose === p ? 'filter active' : 'filter'} onClick={() => setPurpose(p)}>{t(p)}</button>)}</div>}
+        {previewErrors>0&&<div className="preview-warning" role="status">{lang==='en'?'Some previews could not load. Other templates remain available.':'部分预览未能加载，其他模板仍可使用。'}<button className="text-button" onClick={()=>void load()}>{t('retry')}</button></div>}
         {error && <div className="error-box">{t('error')}<small>{error}</small><button onClick={() => void load()}>{t('retry')}</button></div>}
         {!ready && !error && <div className="loading-state"><span className="spinner"/>{t('loading')}</div>}
         {ready && view === 'gallery' && <>
           <div className="results-label"><span><strong>{matches.length}</strong> {t('imported')}</span><span>{t('target')}<span className="status-divider">·</span>{lang === 'en' ? 'Source preserved' : '保留原始源码'}</span></div>
           <div className="template-grid">{matches.map((template, index) => <article className="template-card" key={template.id} style={{'--card-accent': template.accent} as React.CSSProperties}>
-            <div className="template-art" onClick={() => setPreview(template)}><div className="template-number">{String(templates.indexOf(template)+1).padStart(2,'0')}</div><div className="mini-email"><iframe srcDoc={template.previewHtml} sandbox="" title={template.title[lang]} tabIndex={-1} loading={index > 5 ? 'lazy' : 'eager'}/></div><div className="card-overlay"><button onClick={e => { e.stopPropagation(); setActive({template}); }}>{t('use')}<ArrowRight size={16}/></button></div></div>
+            <div className="template-art" onClick={() => setPreview(template)}><div className="template-number">{String(templates.indexOf(template)+1).padStart(2,'0')}</div><div className="mini-email"><iframe srcDoc={template.previewHtml||`<p style="font:18px Arial;color:#999;padding:40px">${lang==='en'?'Preparing preview…':'正在准备预览…'}</p>`} sandbox="" title={template.title[lang]} tabIndex={-1} loading={index > 5 ? 'lazy' : 'eager'}/></div><div className="card-overlay"><button onClick={e => { e.stopPropagation(); setActive({template}); }}>{t('use')}<ArrowRight size={16}/></button></div></div>
             <div className="card-info"><div className="card-category"><span/>{template.industry[lang]}</div><div className="card-title-row"><h2>{template.title[lang]}</h2><button className="icon-button" aria-label={`${t('preview')} ${template.title[lang]}`} onClick={() => setPreview(template)}><ArrowUpRight size={18}/></button></div><p>{template.layout[lang]}</p><div className="card-footer"><span>{template.source.repository.split('/')[0]}</span><button onClick={() => setActive({template})}>{t('use')}<ArrowRight size={14}/></button></div></div>
           </article>)}</div>
           {matches.length === 0 && <div className="empty-state"><Search size={30}/><h2>{t('empty')}</h2><button className="primary-button" onClick={() => { setQuery(''); setPurpose('all'); }}>{t('clear')}</button></div>}
