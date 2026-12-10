@@ -2,7 +2,7 @@
 
 [简体中文](../zh-CN/roadmap.md)
 
-All implementation milestones below are planned. This initial commit establishes project documents and an empty template catalog.
+Foundation documents are complete. A local editing prototype with 12 source-backed demonstration templates now exercises the first milestone and parts of the internal-editor milestone. This does not complete team deployment, AI integration, the 40–60-template curation target, or inbox validation. See implementation-notes.md and the validation reports for evidence.
 
 | Milestone | Deliverable | Exit evidence |
 | --- | --- | --- |

@@ -20,3 +20,7 @@ uploads/
 exports/
 *.log
 .DS_Store
+*.tsbuildinfo
+validation/*.png
+validation/sample-export.html
+artifacts/

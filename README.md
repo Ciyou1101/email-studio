@@ -6,9 +6,39 @@ An internal, multi-brand email design workspace combining curated complete templ
 
 ## Project status
 
-**Planning and repository setup.** This repository currently contains the agreed product scope, template curation standards, candidate-source inventory, and delivery roadmap. There is no running editor, AI integration, imported template collection, or verified email export yet.
+**Local editing prototype.** The library and GrapesJS-based editor now run locally. The first batch contains 12 complete source-backed demonstration templates from two MIT-licensed projects, with original HTML preserved separately. Text/image/button styling, section reorder, undo/redo, IndexedDB drafts, saved versions, mobile preview, HTML/ZIP export and project backup/import are implemented. Check [validation/browser-report.json](validation/browser-report.json) for the actually executed Chromium workflow and per-template results.
 
-The first-release target is **40–60 curated templates** with distinct layouts across industries and email purposes. This is a curation target, not a count of delivered or tested templates. Current imported templates: **0**. Source file counts are never counted as editable templates.
+AI model access, website extraction, team synchronization, shared hosting, internal authentication and actual inbox tests are not implemented. The AI panel explicitly shows that it is not connected. Drafts stay in the current browser; export a project JSON backup before changing device/browser or clearing browser storage.
+
+The first-release target is **40–60 curated templates** with distinct layouts across industries and email purposes. Current source-backed demonstration imports: **12**. This is an initial editing trial, not a claim that the full curation target or real-inbox validation is complete. Per-template evidence remains separate from counts.
+
+## Run locally
+
+Use Node.js 22.12 or newer (tested with Node.js 24).
+
+```bash
+npm ci
+npm run dev
+```
+
+Open the local address printed by Vite. The development server binds to 127.0.0.1. This local prototype does not provision a public or shared service.
+
+```bash
+npm test
+npm run catalog:check
+npm run build
+npm run test:browser
+```
+
+Browser tests start and stop their own local server. On Linux they use the installed `@sparticuz/chromium` runtime; on other systems install the Playwright browser first with `npx playwright install chromium`, or provide `CHROMIUM_EXECUTABLE_PATH` on Linux.
+
+`npm run build:standalone` produces `../Email-Studio-Internal-Preview.html`, a self-contained local preview with the app, templates, photos and notices embedded. Download/open the file in a desktop browser. AI is not required or enabled. JSON backups can move drafts between the preview and the normal app. Shared storage is not provided.
+
+Template regeneration is optional: `python -m pip install -r requirements-curation.txt` then `python scripts/import_templates.py`. The script preserves original files, regenerates demonstration adaptations, and resets adaptation evidence. Re-run browser validation after regenerating.
+
+## Before sending an exported email
+
+All initial templates contain sample content, including example offers, names and other facts. Replace these with confirmed campaign content. The ZIP contains relative local images and license/credit records. Upload images to an HTTPS host, replace image and CTA/unsubscribe placeholders, then import into the intended sending platform and test real inboxes. A browser export is not a compatibility certification. Long source designs may exceed the 100 KB review budget and should be shortened before use. Original source typography and compatibility branches are retained where the editor supports them; changes still need platform/inbox testing.
 
 ## Intended workflow
 
@@ -35,6 +65,6 @@ The catalog starts at [catalog/index.json](catalog/index.json); candidate reposi
 
 The existing [emailhtml_helper](https://github.com/Ciyou1101/emailhtml_helper) repository remains the research archive. Only selected source files and required guidance will be migrated with provenance and applicable notices. The future application should run using resources in this repository rather than depending on two live repositories.
 
-The initial product is for internal use. Public registration, campaign sending, and analytics are later scope. Editor technology will be selected after import/edit/export trials. Third-party source, image, font, and editor licenses must be checked separately; repository visibility does not establish reuse rights.
+The initial product is for internal use. Public registration, campaign sending, and analytics are later scope. The current editing trial uses GrapesJS; see [implementation notes](docs/en/implementation-notes.md). Third-party source, image, font, and editor licenses must be checked separately; repository visibility does not establish reuse rights.
 
 Maintain matching English and Chinese user/developer documentation when changing behavior. Documentation records plans separately from implemented and verified behavior.

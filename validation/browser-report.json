@@ -1,0 +1,278 @@
+{
+  "renderer": "Chromium / Playwright",
+  "date": "2026-12-10",
+  "checks": [
+    {
+      "name": "12 complete templates appear in the bilingual searchable gallery",
+      "status": "passed"
+    },
+    {
+      "name": "source layout retains 600px container and actual text styling on import",
+      "status": "passed"
+    },
+    {
+      "name": "text edits update the shared canvas and undo/redo restores content",
+      "status": "passed"
+    },
+    {
+      "name": "image replacement and width edit persist while editing another element",
+      "status": "passed"
+    },
+    {
+      "name": "dragging a layer changes source section order",
+      "status": "passed"
+    },
+    {
+      "name": "section duplicate/delete and block insertion are real document edits",
+      "status": "passed"
+    },
+    {
+      "name": "saved versions recover edited content and mobile device mode changes the canvas",
+      "status": "passed"
+    },
+    {
+      "name": "HTML and ZIP exports preserve edits, licenses, assets and honest draft status",
+      "status": "passed"
+    },
+    {
+      "name": "draft survives a reload and project backup imports into a separate draft",
+      "status": "passed"
+    },
+    {
+      "name": "all 12 source-backed templates import and export through the editor",
+      "status": "passed"
+    }
+  ],
+  "renders": [
+    {
+      "template": "cl-01",
+      "desktop": {
+        "width": 946,
+        "contentWidth": 946,
+        "text": 2892,
+        "images": 0
+      },
+      "mobile": {
+        "width": 375,
+        "contentWidth": 375,
+        "text": 2892
+      },
+      "editable": true,
+      "export": true,
+      "outlookBranches": true,
+      "bytes": 106364,
+      "actualInboxTested": false
+    },
+    {
+      "template": "cl-02",
+      "desktop": {
+        "width": 946,
+        "contentWidth": 946,
+        "text": 2152,
+        "images": 0
+      },
+      "mobile": {
+        "width": 375,
+        "contentWidth": 375,
+        "text": 2152
+      },
+      "editable": true,
+      "export": true,
+      "outlookBranches": true,
+      "bytes": 91823,
+      "actualInboxTested": false
+    },
+    {
+      "template": "cl-04",
+      "desktop": {
+        "width": 946,
+        "contentWidth": 946,
+        "text": 1329,
+        "images": 0
+      },
+      "mobile": {
+        "width": 375,
+        "contentWidth": 375,
+        "text": 1329
+      },
+      "editable": true,
+      "export": true,
+      "outlookBranches": true,
+      "bytes": 56660,
+      "actualInboxTested": false
+    },
+    {
+      "template": "cl-05",
+      "desktop": {
+        "width": 946,
+        "contentWidth": 946,
+        "text": 1917,
+        "images": 0
+      },
+      "mobile": {
+        "width": 375,
+        "contentWidth": 375,
+        "text": 1917
+      },
+      "editable": true,
+      "export": true,
+      "outlookBranches": true,
+      "bytes": 80601,
+      "actualInboxTested": false
+    },
+    {
+      "template": "cl-06",
+      "desktop": {
+        "width": 946,
+        "contentWidth": 946,
+        "text": 958,
+        "images": 0
+      },
+      "mobile": {
+        "width": 375,
+        "contentWidth": 375,
+        "text": 958
+      },
+      "editable": true,
+      "export": true,
+      "outlookBranches": true,
+      "bytes": 61962,
+      "actualInboxTested": false
+    },
+    {
+      "template": "cl-12",
+      "desktop": {
+        "width": 946,
+        "contentWidth": 946,
+        "text": 704,
+        "images": 0
+      },
+      "mobile": {
+        "width": 375,
+        "contentWidth": 375,
+        "text": 704
+      },
+      "editable": true,
+      "export": true,
+      "outlookBranches": true,
+      "bytes": 34034,
+      "actualInboxTested": false
+    },
+    {
+      "template": "cl-24",
+      "desktop": {
+        "width": 946,
+        "contentWidth": 946,
+        "text": 1824,
+        "images": 0
+      },
+      "mobile": {
+        "width": 375,
+        "contentWidth": 375,
+        "text": 1824
+      },
+      "editable": true,
+      "export": true,
+      "outlookBranches": true,
+      "bytes": 38100,
+      "actualInboxTested": false
+    },
+    {
+      "template": "cl-27",
+      "desktop": {
+        "width": 946,
+        "contentWidth": 946,
+        "text": 1028,
+        "images": 0
+      },
+      "mobile": {
+        "width": 375,
+        "contentWidth": 375,
+        "text": 1028
+      },
+      "editable": true,
+      "export": true,
+      "outlookBranches": true,
+      "bytes": 30081,
+      "actualInboxTested": false
+    },
+    {
+      "template": "mt-01",
+      "desktop": {
+        "width": 946,
+        "contentWidth": 946,
+        "text": 1074,
+        "images": 0
+      },
+      "mobile": {
+        "width": 375,
+        "contentWidth": 375,
+        "text": 1074
+      },
+      "editable": true,
+      "export": true,
+      "outlookBranches": true,
+      "bytes": 30520,
+      "actualInboxTested": false
+    },
+    {
+      "template": "mt-02",
+      "desktop": {
+        "width": 946,
+        "contentWidth": 946,
+        "text": 463,
+        "images": 0
+      },
+      "mobile": {
+        "width": 375,
+        "contentWidth": 375,
+        "text": 463
+      },
+      "editable": true,
+      "export": true,
+      "outlookBranches": true,
+      "bytes": 28168,
+      "actualInboxTested": false
+    },
+    {
+      "template": "mt-03",
+      "desktop": {
+        "width": 946,
+        "contentWidth": 946,
+        "text": 1053,
+        "images": 0
+      },
+      "mobile": {
+        "width": 375,
+        "contentWidth": 375,
+        "text": 1053
+      },
+      "editable": true,
+      "export": true,
+      "outlookBranches": true,
+      "bytes": 46503,
+      "actualInboxTested": false
+    },
+    {
+      "template": "mt-04",
+      "desktop": {
+        "width": 946,
+        "contentWidth": 946,
+        "text": 975,
+        "images": 0
+      },
+      "mobile": {
+        "width": 375,
+        "contentWidth": 375,
+        "text": 975
+      },
+      "editable": true,
+      "export": true,
+      "outlookBranches": true,
+      "bytes": 50912,
+      "actualInboxTested": false
+    }
+  ],
+  "pageErrors": [],
+  "actualInboxTested": false
+}

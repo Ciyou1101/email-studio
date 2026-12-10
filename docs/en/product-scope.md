@@ -22,7 +22,7 @@ The intended workspace has a template/assets/AI panel, a central canvas, a selec
 
 Use email-compatible section and column editing. Do not promise unrestricted Figma-style positioning across email clients. Image-internal content requires image editing; it is not a text node. Complex imported HTML may need manual adaptation. Keep upstream source intact and distinguish source fidelity from editor/export fidelity.
 
-Editor technology is undecided. Compare candidate tools using real complete templates and verify import, edit, undo, responsive preview, export, conditional branches, and license constraints. No paid SDK purchase is approved.
+The editing trial uses GrapesJS core and the open-source newsletter preset. Import, edit, undo, responsive preview and export have been exercised with the initial 12 templates; real inbox compatibility remains untested. See [implementation notes](implementation-notes.md). No paid SDK purchase is approved.
 
 ## Later scope
 

@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "checks": [
+    "12 templates load from local file",
+    "network blocked",
+    "actual canvas text edit",
+    "375px mobile iframe",
+    "ZIP download"
+  ],
+  "attemptedNetworkRequests": 1,
+  "pageErrors": [],
+  "actualInboxTested": false
+}
