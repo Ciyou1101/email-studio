@@ -12,6 +12,10 @@ Create an email from a brand, purpose and confirmed campaign details. Local matc
 
 The first-release target is **40–60 curated templates** with distinct layouts across industries and email purposes. Current source-backed demonstration imports: **40**. This is an initial editing trial, not a claim that the full curation target or real-inbox validation is complete. Per-template evidence remains separate from counts.
 
+## Offline file versus complete app
+
+The downloaded HTML file provides offline editing and rules filling. It does not start website/model services. Download the [complete project ZIP](https://github.com/Ciyou1101/email-studio/archive/refs/heads/main.zip), unzip it, and on Mac run `Start-Email-Studio.command` with Node.js installed. It installs dependencies when necessary and opens the local application. Keep the terminal open. If macOS does not open the script directly, run `bash Start-Email-Studio.command` from that folder. Website reading needs no model key; AI copywriting still requires model configuration. Both `npm run dev` and `npm run preview` include local service endpoints.
+
 ## Run locally
 
 Use Node.js 22.12 or newer (tested with Node.js 24).

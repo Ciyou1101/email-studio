@@ -12,7 +12,8 @@
     "catalog:check": "python scripts/check_catalog.py",
     "build:standalone": "npm run build && node scripts/build_standalone.mjs",
     "test:standalone": "node tests/standalone.mjs",
-    "test:loading": "node tests/loading-browser.mjs"
+    "test:loading": "node tests/loading-browser.mjs",
+    "test:service": "node tests/service-browser.mjs"
   },
   "dependencies": {
     "csso": "^5.0.5",

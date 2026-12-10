@@ -8,6 +8,8 @@
 
 应用按用途、内容／行业线索、源码复杂程度和已有素材，在本地排序模板，展示一个推荐与两个备选。这一步不调用模型。使用选定模板的真实 HTML 改造，保留其布局来源。
 
+独立 HTML 是离线预览，即使由普通静态服务器以 HTTP 地址提供，也不会自动具有后台读取能力。官网采集需要完整本地应用：下载并解压仓库，Mac 安装 Node.js 后运行 `Start-Email-Studio.command`，保持终端开启，并使用脚本打开的 HTTP 应用地址。启动脚本在需要时安装项目依赖；读取公开 HTML 不需要模型 API 密钥。
+
 官网为可选项。**读取官网**通过本地服务读取公开 HTTPS 页面的静态 HTML 元数据、Logo 线索和可能的主色，不执行 JavaScript、不登录、不继续爬取其他页面，也不验证完整品牌规范。请核对提取到的素材和颜色；无法读取时，可直接填写品牌名称或提供素材。品牌档案保存在当前浏览器，本次活动事实不会带入下一次活动。
 
 品牌简介、Logo、主图、主色、按钮文案和链接都为可选，链接可以保留占位。需求表上传图片每张限 1.5 MB，原有画布上传入口限 5 MB。优先使用合适的品牌／商品原图。图库与模板照片均为示意，不代表真实商品，也不是对真实商品的 AI 还原。
@@ -21,7 +23,7 @@
 
 将 `.env.example` 复制为 `.env.local`，填写 `EMAIL_AI_API_KEY`、`EMAIL_AI_MODEL`，必要时填写 `EMAIL_AI_BASE_URL`。接口需为兼容 Chat Completions JSON 模式与 `max_completion_tokens` 的 HTTPS `/v1` 服务，不同供应商可能需要适配。项目不预设模型或创建付费账户。配置后重启 `npm run dev`。凭据不能使用 `VITE_` 前缀，也不要填写在聊天或项目 JSON 中。
 
-浏览器只接收配置状态，不接收密钥。接口使用本地同源请求，不保存供应商会话历史，并传入 `store:false`。开发服务仅监听回环地址。生产构建和独立试用文件只包含客户端，不等于部署了 API；`npm run preview` 不提供模型接口。团队部署与登录保护仍需另行实现。
+浏览器只接收配置状态，不接收密钥。接口使用本地同源请求，不保存供应商会话历史，并传入 `store:false`。开发服务仅监听回环地址。生产构建和独立试用文件只包含客户端，不等于部署了 API；`npm run preview` 现与 `npm run dev` 一样挂载本地接口，普通静态文件服务器不具备这个能力。团队部署与登录保护仍需另行实现。
 
 接口参照官方 [Chat Completions 文档](https://developers.openai.com/api/reference/resources/chat)及 [JSON 输出说明](https://developers.openai.com/api/docs/guides/structured-outputs)。JSON 格式正确不等于事实正确，仍需本地标识／类型校验和人工审阅。
 
@@ -33,4 +35,4 @@
 
 本地匹配、规则填稿和品牌资料复用不消耗模型 token。初稿请求省去整份 HTML 和图片，局部请求省去无关节点。官网结果在本地服务内存缓存十分钟，相同模型请求缓存五分钟，均限制条目数量，重启后清空。草稿记录填稿模式、供应商返回的用量、输入字符数和缓存状态。缓存记录中的用量属于最初请求，不是新一次计费；字符数也不是 token 估算。
 
-单元和浏览器测试将模拟供应商响应与真实调用分开记录。本轮尚无实际模型凭据、真实调用或真实 token 节省数据；环境 DNS 限制阻止了实时官网抓取，静态提取已通过测试样例验证。逐模板编辑／导出与真实邮箱测试继续分别登记，实际结果见 `validation/browser-report.json` 、`validation/quick-flow-report.json` 与 `validation/standalone-report.json`。
+单元和浏览器测试将模拟供应商响应与真实调用分开记录。本轮尚无实际模型凭据、真实调用或真实 token 节省数据；已通过环境代理获取 SKIMS 真实网页源码，提取到品牌信息与 JSON-LD Logo；当前环境限制直接 DNS，因此 Node 读取端点的对外请求尚未完成实时验证，浏览器流程使用该真实采集结果作为响应样例。未确认的主图和主色保留为空，详见 `validation/service-report.json` 与 `validation/website-live-capture.json`。逐模板编辑／导出与真实邮箱测试继续分别登记，实际结果见 `validation/browser-report.json` 、`validation/quick-flow-report.json` 与 `validation/standalone-report.json`。

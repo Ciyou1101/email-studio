@@ -12,6 +12,10 @@
 
 第一版目标为跨行业、跨用途的 **40–60 套精选模板**。当前已导入源码示意模板：**40**。本批用于编辑流程验证，不代表已完成整个精选目标或真实邮箱验收；每套模板的证据独立记录。
 
+## 离线文件与完整应用
+
+下载的单个 HTML 文件支持离线编辑和规则填稿，不会启动官网／模型服务。请下载[完整项目 ZIP](https://github.com/Ciyou1101/email-studio/archive/refs/heads/main.zip)，解压后在 Mac 安装 Node.js 并运行 `Start-Email-Studio.command`。脚本会在需要时安装依赖并打开本地应用，请保持终端开启。若 macOS 无法直接打开脚本，可在该目录运行 `bash Start-Email-Studio.command`。读取官网不需要模型密钥，AI 文案仍需单独配置模型。`npm run dev` 和 `npm run preview` 均提供本地接口。
+
 ## 本地运行
 
 使用 Node.js 22.12 或更新版本（本次使用 Node.js 24 测试）。

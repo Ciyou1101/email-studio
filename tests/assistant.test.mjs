@@ -47,3 +47,7 @@ test('local middleware exposes no key and rejects cross-origin requests and over
  const big=await fetch(origin+'/api/draft',{method:'POST',headers:{'Content-Type':'application/json'},body:' '.repeat(100001)}).then(r=>r.json());assert.equal(big.error,'request_too_large');
  }finally{await new Promise(resolve=>server.close(resolve));}
 });
+test('JSON-LD brand identity is retained while unrelated review and icon colors stay unconfirmed',()=>{
+ const source='<title>Brand | Home</title><script type="application/ld+json">{"@graph":[{"@type":"Organization","name":"Brand","logo":"https://cdn.example/brand.svg"}]}</script><style>.review{color:#676986}.icon{fill:#ff6600}</style>';
+ const p=extractBrand(source,'https://brand.example/');assert.equal(p.brand,'Brand');assert.equal(p.logo,'https://cdn.example/brand.svg');assert.equal(p.accent,'');assert.equal(p.hero,'');assert(p.evidence.missing.includes('accent'));
+});

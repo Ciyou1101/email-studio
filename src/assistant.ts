@@ -2,9 +2,14 @@ import type { CampaignBrief, CopyPlan, CopySlot } from './types';
 import { normalizeBrief, rulePlan, validatePlan } from './assistant-core.mjs';
 import { resolveHtmlAssets } from './resources';
 export async function api<T>(path:string,input?:unknown):Promise<T>{
-  const response=await fetch('/api/'+path,input?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input)}:{});
-  if(!response.ok)throw Error((await response.json().catch(()=>({error:'service_unavailable'}))).error||'service_unavailable');
-  return response.json();
+  if(location.protocol==='file:')throw Error('offline_file');
+  const controller=new AbortController();let timer:ReturnType<typeof setTimeout>|undefined;
+  const work=(async()=>{
+    const response=await fetch('/api/'+path,{...(input?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input)}:{}),signal:controller.signal});
+    if(!response.headers.get('content-type')?.includes('application/json'))throw Error('service_missing');
+    const value=await response.json();if(!response.ok)throw Error(value.error||'service_unavailable');return value as T;
+  })();
+  try{return await Promise.race([work,new Promise<never>((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('service_timeout'));},path==='status'?4000:path==='brand'?30000:65000);})]);}finally{if(timer)clearTimeout(timer);}
 }
 export type AssistantStatus={configured:boolean;model:string;websiteReader:boolean};
 export function textSlots(source:string){

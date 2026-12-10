@@ -1,0 +1,27 @@
+{
+  "checks": [
+    {
+      "name": "dev and production preview expose the website reader without model credentials",
+      "status": "passed"
+    },
+    {
+      "name": "file preview explains offline mode and shows full-app startup instructions",
+      "status": "passed"
+    },
+    {
+      "name": "connected UI applies captured live SKIMS metadata, leaving unsupported brand fields empty (response fixture)",
+      "status": "passed"
+    },
+    {
+      "name": "missing API is explained and connection retry preserves entered website",
+      "status": "passed"
+    },
+    {
+      "name": "public URL validation returns a specific message and preserves user input",
+      "status": "passed"
+    }
+  ],
+  "liveNodeWebsiteRequestTested": false,
+  "liveCaptureExtractorTested": true,
+  "actualProviderCalled": false
+}

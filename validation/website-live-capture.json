@@ -1,0 +1,20 @@
+{
+  "source": "https://skims.com/",
+  "capture": "Public HTML obtained via Python HTTPS with environment proxy; not a live Node endpoint test",
+  "brand": "SKIMS",
+  "website": "https://skims.com/",
+  "description": "SKIMS is a solutions oriented brand creating the next generation of underwear, loungewear and shapewear.",
+  "logo": "https://cdn.shopify.com/s/files/1/0259/5448/4284/files/Skims-Logo-Shopify_afa1385f-2e6f-46f3-940e-923f2385bc9b.svg?v=1764022219",
+  "hero": "",
+  "accent": "",
+  "evidence": {
+    "url": "https://skims.com/",
+    "sha256": "5f49f443c267c91a7e3e90f71b999dca6da40c4d22a9cca32a684e958e6c1cd5",
+    "method": "static_html_metadata",
+    "reviewRequired": true,
+    "missing": [
+      "hero",
+      "accent"
+    ]
+  }
+}
