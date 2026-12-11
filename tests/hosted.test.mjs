@@ -1,4 +1,4 @@
-import test from'node:test';import assert from'node:assert/strict';import{readFileSync}from'node:fs';import{gunzipSync}from'node:zlib';
+import test from'node:test';import assert from'node:assert/strict';import{readFileSync}from'node:fs';import{gzipSync}from'node:zlib';
 import{createApp}from'../worker/app.mjs';import{publicWebsite,readWebsite}from'../worker/website.mjs';
 const auth={'oai-authenticated-user-id':'test-site-user'};
 function request(path,body,extra={}){return new Request('https://studio.example'+path,{method:body?'POST':'GET',headers:{...auth,...(body?{'Content-Type':'application/json'}:{}),...extra},...(body?{body:JSON.stringify(body)}:{})});}
@@ -7,3 +7,15 @@ test('authenticated requests still reject cross-origin writes and large input',a
 test('website redirects are validated before the next outbound request',async()=>{for(const url of ['http://example.com','https://127.0.0.1','https://0x7f000001','https://[::1]','https://localhost.','https://corp.internal','https://user:password@example.com'])assert.throws(()=>publicWebsite(url));let calls=0;await assert.rejects(readWebsite('https://redirect-fixture.example.com',async()=>{calls++;return new Response(null,{status:302,headers:{location:'https://127.0.0.1'}});}),/public_website/);assert.equal(calls,1);});
 test('public website parsing never forwards signed-in headers or fills missing brand assets',async()=>{let captured;const app=createApp({},{transport:async(url,options)=>{captured=options;return new Response('<title>Example Brand</title><meta name="description" content="A confirmed description"><script type="application/ld+json">{"@type":"Organization","name":"Example Brand","logo":"https://cdn.example/logo.png"}</script>',{headers:{'Content-Type':'text/html'}});}});const response=await app.fetch(request('/api/brand',{url:'https://brand-fixture.example.com'}));const value=await response.json();assert.equal(value.brand,'Example Brand');assert.equal(value.logo,'https://cdn.example/logo.png');assert.equal(value.accent,'');assert.equal(captured.headers['oai-authenticated-user-id'],undefined);assert.equal(captured.headers.Cookie,undefined);assert.equal(value.evidence.sha256.length,64);});
 test('website refusal and unconfigured model are reported instead of fabricated results',async()=>{const app=createApp({},{transport:async()=>new Response(null,{status:403})});assert.equal((await(await app.fetch(request('/api/brand',{url:'https://denied-fixture.example.com'}))).json()).error,'website_access_denied');assert.equal((await(await app.fetch(request('/api/draft',{}))).json()).error,'model_not_configured');});
+
+test('static transport exposes decoded UTF-8 and binary bytes without an encoding header',async()=>{
+ const text='<!doctype html><title>郵件工作室 · 歡迎</title>';
+ const binary=Buffer.from([137,80,78,71,13,10,26,10,0,255,128]);
+ const asset=(bytes,type)=>({data:gzipSync(bytes).toString('base64'),type,etag:'"fixture"'});
+ const app=createApp({'/index.html':asset(Buffer.from(text),'text/html;charset=utf-8'),'/image.png':asset(binary,'image/png')});
+ const html=await app.fetch(request('/'));assert.equal(html.headers.get('content-encoding'),null);assert.equal(await html.text(),text);
+ const image=await app.fetch(request('/image.png'));assert.deepEqual(Buffer.from(await image.arrayBuffer()),binary);
+ const head=await app.fetch(new Request('https://studio.example/',{method:'HEAD',headers:auth}));assert.equal(await head.text(),'');assert.equal(head.headers.get('content-encoding'),null);
+ assert.equal((await app.fetch(request('/',null,{'If-None-Match':head.headers.get('etag')}))).status,304);
+ assert.equal((await app.fetch(request('/',null,{'If-None-Match':'"fixture"'}))).status,200);
+});

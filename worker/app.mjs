@@ -21,8 +21,11 @@ export function createApp(assets,{transport}={}){return {
   }
   if(!['GET','HEAD'].includes(request.method))return new Response('Method not allowed',{status:405});
   const path=url.pathname==='/'?'/index.html':url.pathname;const asset=assets[path];if(!asset)return new Response('Not found',{status:404});
-  if(request.headers.get('if-none-match')===asset.etag)return new Response(null,{status:304,headers:{ETag:asset.etag}});
-  const bytes=request.method==='HEAD'?null:Uint8Array.from(atob(asset.data),c=>c.charCodeAt(0));
-  return new Response(bytes,{headers:{'Content-Type':asset.type,'Content-Encoding':'gzip','Cache-Control':path==='/index.html'?'no-store':'private,max-age=300',ETag:asset.etag,'X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin'}});
+  // Keep bundled storage compressed, but let the hosting transport choose wire encoding.
+  // Dispatch may normalize Content-Encoding; forwarding gzip bytes made HTML render as binary.
+  const etag='"identity-v1-'+asset.etag.slice(1);
+  if(request.headers.get('if-none-match')===etag)return new Response(null,{status:304,headers:{ETag:etag}});
+  const body=request.method==='HEAD'?null:new Blob([Uint8Array.from(atob(asset.data),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return new Response(body,{headers:{'Content-Type':asset.type,'Cache-Control':path==='/index.html'?'no-store':'private,max-age=300',ETag:etag,'X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin'}});
  }
 };}

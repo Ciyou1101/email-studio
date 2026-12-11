@@ -20,4 +20,4 @@ Validation covers identity enforcement, input limits, redirect policy, response 
 
 Private URL: https://email-studio-internal-ciyou.seerq-0170.chatgpt.site
 
-Publication succeeded on 2026-12-11. The signed-out page was verified to require ChatGPT sign-in. The managed preview passed gallery, brief-to-draft, mobile mode and export-dialog checks; production sign-in and live website reading remain pending an authenticated browser check. AI model authorization remains pending.
+Publication succeeded on 2026-12-11. The signed-out page requires ChatGPT sign-in. After correcting static response encoding, the authenticated production browser loaded all 40 templates and the new-email form. The hosted reader extracted SKIMS brand identity and logo. The managed preview separately passed brief-to-draft, mobile mode and export-dialog checks. AI model authorization remains pending.
