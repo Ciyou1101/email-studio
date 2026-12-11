@@ -380,20 +380,20 @@
     {
       "id": "cl-27",
       "title": {
-        "en": "A reason to return",
-        "zh-CN": "权益召回"
+        "en": "The selected edit — Promotion",
+        "zh-CN": "限时精选 · 促销模板"
       },
-      "purpose": "recovery",
+      "purpose": "promotion",
       "industry": {
         "en": "Retail / Membership",
         "zh-CN": "零售／会员"
       },
       "layout": {
-        "en": "Oversized offer typography and short updates",
-        "zh-CN": "大字号权益与更新摘要"
+        "en": "Editable offer, campaign image and product cards",
+        "zh-CN": "优惠主区、活动主图与可选商品卡"
       },
-      "content_slots": 32,
-      "accent": "#c54c42",
+      "content_slots": 20,
+      "accent": "#173f36",
       "cover": "/assets/fashion.jpg",
       "source_html": "/templates/colorlib/27/source.html",
       "html": "/templates/colorlib/27/adapted.html",
@@ -408,10 +408,10 @@
         "license_path": "/templates/colorlib/LICENSE-MIT"
       },
       "is_demo": true,
-      "stage": "editing_trial_verified",
+      "stage": "promotion_editing_trial",
       "adaptation": {
-        "en": "Original source retained. External images replaced with credited demonstration photography; sample marks replace source logos. Original structure and sample copy retained for editing trials; links use explicit placeholders. Review all facts and replace sample content before use.",
-        "zh-CN": "保留原始源码；外部图片替换为有来源记录的示意照片，标识替换为示意图。保留原结构及示例文案用于编辑验证，链接使用明确占位。使用前需核对事实并替换示例内容。"
+        "en": "Source 27 is retained byte-identical. Rebuilt from its complete licensed email scaffolding and offer-led composition. Independent promotion layout and copy; no Everlane artwork or campaign code is bundled. Images are credited demonstration assets. Final facts and image hosting require configuration.",
+        "zh-CN": "原始 27 号源码保持字节一致；基于其完整许可邮件骨架与优惠优先结构重做。独立设计促销版式与文案，未收录 Everlane 图片或活动代码。配图为有来源记录的示意素材，发送前需确认事实与图片托管。"
       },
       "validation": {
         "source": "passed",
@@ -422,12 +422,12 @@
         "inbox": "not_started",
         "browser_mobile": "passed",
         "browser_desktop": "passed",
-        "evidence": "validation/browser-report.json",
+        "evidence": "validation/promotion-report.json",
         "html_size_budget": "passed"
       },
-      "photo_count": 0,
+      "photo_count": 3,
       "has_hero_background": false,
-      "adapted_sha256": "0a924a65d9b0af361eb4ce23f655f789c6fc44bf2bdf11a34e8f308e90e7a9f0"
+      "adapted_sha256": "276322f282c125ca04354391a9997cd6e950ce073e1af3475780598c351e9759"
     },
     {
       "id": "mt-01",

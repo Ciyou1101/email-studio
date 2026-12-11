@@ -1,6 +1,6 @@
 import type {Component,Editor} from 'grapesjs';
 import {isSafeUrl} from './core.mjs';
-export const editingPilots=['cl-06','cl-14','mt-01'];
+export const editingPilots=['cl-06','cl-14','mt-01','cl-27'];
 export type ImageTarget={id:string;kind:'image'|'background';src:string;alt:string;candidate?:string};
 export type OutlineEntry={id:string;name:string;items:{id:string;name:string}[]};
 const children=(c:Component)=>c.components().models;
@@ -39,7 +39,7 @@ export function applyImage(ed:Editor,target:ImageTarget,src:string,alt:string,fi
 function descendants(c:Component):Component[]{return children(c).flatMap(x=>[x,...descendants(x)]);}
 export function documentImages(ed:Editor){return descendants(ed.getWrapper()!).filter(c=>c.is('image')||c.get('tagName')==='img'||c.getAttributes().background||/url\(/.test(String(c.getStyle()['background-image']||c.getStyle().background||''))).map(c=>imageTarget(c)).filter((t):t is ImageTarget=>Boolean(t));}
 export function moveUnit(ed:Editor,fromId:string,toId:string,after=false){const from=lookup(ed,fromId),to=lookup(ed,toId);if(!from||!to||from===to)return false;const section=has(from,'section');if(section!==has(to,'section')||(!section&&(!has(from,'item')||!has(to,'item'))))return false;const parent=to.parent();if(!parent||ancestor(parent,'item')===from)return false;if(section&&from.parent()!==parent)return false;for(let cursor:Component|undefined=parent;cursor;cursor=cursor.parent())if(cursor===from)return false;let at=to.index()+(after?1:0);if(from.parent()===parent&&(from.index()===at||from.index()===at-1))return false;from.move(parent,{at});if(has(to,'empty'))to.remove();ed.select(from);return true;}
-export function layoutInfo(section:Component|undefined){if(!section)return null;const cols=section.find('[data-studio-column]');if(!cols.length||cols.some(c=>c.parent()!==cols[0].parent()))return null;return {cols,parent:cols[0].parent()!};}
+export function layoutInfo(section:Component|undefined){if(!section)return null;const cols=section.find('[data-studio-column]').filter(c=>!c.find('[data-studio-column]').length);if(!cols.length||cols.some(c=>c.parent()!==cols[0].parent()))return null;return {cols,parent:cols[0].parent()!};}
 export function changeLayout(ed:Editor,section:Component,count:1|2){
  const info=layoutInfo(section);if(!info)throw Error('layout_not_supported');
  const groups=info.cols.map(c=>c.find('[data-studio-item]').filter(r=>!has(r,'empty')));const all=groups.flat();

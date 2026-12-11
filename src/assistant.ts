@@ -1,5 +1,6 @@
 import type { CampaignBrief, CopyPlan, CopySlot } from './types';
 import { normalizeBrief, rulePlan, validatePlan } from './assistant-core.mjs';
+import {composePromotion} from './promotion.mjs';
 import { resolveHtmlAssets } from './resources';
 export async function api<T>(path:string,input?:unknown):Promise<T>{
   if(location.protocol==='file:')throw Error('offline_file');
@@ -32,7 +33,8 @@ export function textSlots(source:string){
   });return {doc,slots};
 }
 export async function composeDraft(source:string,input:CampaignBrief,useModel:boolean){
-  const brief=normalizeBrief(input),{doc,slots}=textSlots(source);
+  const brief=normalizeBrief(input);if(source.includes('data-promo-template'))return composePromotion(source,{...brief,offer:brief.facts.split('\n')[0],terms:brief.facts.split('\n').slice(1).join('\n'),products:[]});
+  const {doc,slots}=textSlots(source);
   const response=useModel?await api<{plan:CopyPlan;usage:Record<string,number>;inputCharacters:number;cached:boolean}>('draft',{brief:{...brief,logo:'',hero:''},slots}):{plan:rulePlan(brief,slots),usage:undefined,inputCharacters:0,cached:false};
   const plan=validatePlan(response.plan,slots);
   for(const slot of plan.slots){const el=doc.querySelector(`[data-studio-copy="${slot.id}"]`)!;el.textContent=slot.text;

@@ -85,3 +85,7 @@ Maintain matching English and Chinese user/developer documentation when changing
 ## Enhanced editing trial
 
 Three source-backed designs now have semantic sections/content, canvas drag handles, a target-bound image replacement dialog and responsive layout conversion. Open **Try the improved editor** in the gallery. [Instructions and boundaries](docs/en/editor-trial.md).
+
+## Promotion workshop
+
+Start with a brand and exact offer; optional product cards, prices and links. One existing licensed template is redesigned, with reusable modules and no model call. [Usage and provenance](docs/en/promotion-template.md).
