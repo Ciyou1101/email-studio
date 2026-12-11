@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-11",
+  "unit_checks": 22,
+  "unit_status": "passed",
+  "worker_assets": 55,
+  "source_templates": 40,
+  "access_policy": "owner_private",
+  "preview_browser": {
+    "library": "passed",
+    "brief_to_draft": "passed",
+    "actual_mobile_canvas_label": "375 px",
+    "export_dialog": "passed"
+  },
+  "production_browser": "signed_out_gate_verified; authenticated_app_check_pending",
+  "live_website_reader": "pending",
+  "actual_model_calls": false,
+  "actual_inbox_tested": false,
+  "artifact_checks": 1,
+  "deployment": {
+    "status": "succeeded",
+    "url": "https://email-studio-internal-ciyou.seerq-0170.chatgpt.site",
+    "access": "owner_private"
+  }
+}

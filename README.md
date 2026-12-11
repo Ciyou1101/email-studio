@@ -2,6 +2,10 @@
 
 [简体中文](README.zh-CN.md)
 
+## Hosted edition
+
+This branch builds the private hosted edition, including the website reader backend. Visitors use the deployed URL after signing in and do not install local tools. See [hosting](docs/en/hosting.md) for access, model-authorization and browser-local storage limits.
+
 An internal, multi-brand email design workspace combining curated complete templates, visual editing, and AI assistance. Users start from a strong existing design, adapt its real source, edit content and layout, and export email HTML and assets.
 
 ## Project status

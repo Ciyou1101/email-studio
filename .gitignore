@@ -24,3 +24,6 @@ exports/
 validation/*.png
 validation/sample-export.html
 artifacts/
+
+worker/generated-assets.json
+.sites-runtime/

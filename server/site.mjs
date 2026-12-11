@@ -1,7 +1,7 @@
 import { lookup } from 'node:dns/promises';
 import https from 'node:https';
 import { isIP } from 'node:net';
-import { load } from 'cheerio';
+import {parseBrand} from './brand-extract.mjs';
 import { createHash } from 'node:crypto';
 const cache=new Map();
 export function publicAddress(ip){
@@ -25,24 +25,6 @@ export async function readPublicSite(value,redirects=0){
   });
   return response.redirect?readPublicSite(response.redirect,redirects+1):response;
 }
-export function extractBrand(html,url){
-  const $=load(html);const organizations=[];
-  function visit(value,depth=0){if(depth>6||!value||typeof value!=='object')return;if(Array.isArray(value)){value.slice(0,100).forEach(v=>visit(v,depth+1));return;}const type=[value['@type']].flat();if(type.some(t=>t==='Organization'||t==='Brand'))organizations.push(value);if(value['@graph'])visit(value['@graph'],depth+1);}
-  $('script[type="application/ld+json"]').each((_,el)=>{const text=$(el).text();if(text.length<=100000)try{visit(JSON.parse(text));}catch{}});
-  $('script,style,noscript,iframe,form,nav,footer').remove();
-  const absolute=value=>{try{const u=new URL(value,url);return u.protocol==='https:'&&!u.username&&!u.password?u.href:'';}catch{return '';}};
-  const org=organizations[0]||{};
-  const title=$('meta[property="og:site_name"]').attr('content')||org.name||$('title').text().split(/[|｜–—]/)[0].trim();
-  const description=$('meta[name="description"]').attr('content')||$('meta[property="og:description"]').attr('content')||org.description||$('main p').first().text();
-  const orgLogo=typeof org.logo==='string'?org.logo:org.logo?.url||org.logo?.contentUrl;
-  const logo=orgLogo||$('img').filter((_,el)=>/logo/i.test([$(el).attr('alt'),$(el).attr('src'),$(el).attr('class')].join(' '))).first().attr('src');
-  const hero=$('meta[property="og:image"]').attr('content');
-  const theme=$('meta[name="theme-color"]').attr('content')||'';
-  // Arbitrary colors in product pictures, review widgets and SVG icons are not brand colors.
-  const brandColor=html.match(/--(?:brand|primary|accent)(?:-colou?r)?\s*:\s*(#[0-9a-f]{6})\b/i)?.[1];
-  const accent=/^#[0-9a-f]{6}$/i.test(theme)?theme:brandColor||'';
-  const value={brand:String(title).slice(0,100),website:url,description:String(description||'').trim().slice(0,1000),logo:logo?absolute(logo):'',hero:hero?absolute(hero):'',accent};
-  return {...value,evidence:{url,sha256:createHash('sha256').update(html).digest('hex'),method:'static_html_metadata',reviewRequired:true,missing:['brand','description','logo','hero','accent'].filter(key=>!value[key])}};
-}
+export function extractBrand(html,url){const result=parseBrand(html,url);return {...result,evidence:{...result.evidence,sha256:createHash('sha256').update(html).digest('hex')}};}
 
 export async function getBrand(url){const hit=cache.get(url);if(hit&&Date.now()-hit.time<600000)return {...hit.value,cached:true};const page=await readPublicSite(url),value=extractBrand(page.html,page.url);if(cache.size>=20)cache.delete(cache.keys().next().value);cache.set(url,{time:Date.now(),value});return {...value,cached:false};}
