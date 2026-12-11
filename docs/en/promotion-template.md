@@ -1,5 +1,7 @@
 # Promotion workshop
 
+> The quick-fill entry described below is retired. Open this template in the library for manual editing. The main design entry now saves a design brief; see [current workflow](assistant-workflow.md).
+
 The gallery's **Create a promotion** entry uses the redesigned `cl-27` template. Only brand name and the exact offer headline are required. Offer terms, language, up to two products (name, display price, image, destination), CTA text and URL are optional. Selected saved brand profiles supply a logo and button colour. Generation uses deterministic rules and makes no model call.
 
 No products means no product section. Supplied product names without images use clearly labelled demonstration photographs. Missing main CTA, terms and unsubscribe settings remain placeholders. Campaign facts and deadlines are never inferred. Replace the campaign photograph, demonstration product photos and placeholders before sending.

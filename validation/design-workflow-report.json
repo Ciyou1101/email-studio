@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-11",
+  "scope": "Design brief and preference workflow, with model integration explicitly deferred by the user.",
+  "model_calls": 0,
+  "credentials_created": false,
+  "checks": {
+    "brief_to_direction": "passed in managed preview",
+    "direction_preferences": "passed: auto default, product selection, theme image request and style notes",
+    "output_language": "passed: zh-HK remains independent of English/Chinese UI",
+    "save_reload_resume": "passed: campaign content, language, direction, image choice, style notes and review step restored after reload",
+    "generation_gate": "passed: disabled; no generated HTML, copy or model usage presented",
+    "manual_template_route": "passed: cl-27 opens the existing six-section editor directly without quick-fill modal",
+    "english_chinese_ui": "passed: desktop screenshots reviewed in both languages",
+    "unit_suite": "passed: 34 tests",
+    "typescript": "passed"
+  },
+  "limits": [
+    "Complete AI design generation, creative structural rewriting and image generation remain pending.",
+    "Existing editing and export capabilities are separate from the unconnected design flow.",
+    "Browser-local persistence only; no cross-device synchronization.",
+    "Real inbox rendering and live model quality not verified."
+  ]
+}

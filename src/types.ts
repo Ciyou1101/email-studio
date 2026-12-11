@@ -10,11 +10,13 @@ export type Template = {
   content_slots?: number; photo_count?:number; has_hero_background?:boolean;
 };
 export type Snapshot = { id: string; name: string; savedAt: string; data: ProjectData; revision: number };
+export type DesignBrief={version:1;step:0|1|2;direction:'auto'|'editorial'|'product'|'spotlight'|'concise';length:'short'|'standard';imageMode:'auto'|'brand'|'generate'|'text';styleNotes:string;referenceId:string};
 export type Draft = {
   id: string; title: string; templateId: string; updatedAt: string; revision: number;
   data: ProjectData; headComments: string[]; subject: string; preheader: string; outputLanguage: string;
   snapshots: Snapshot[];
   editorVersion?:number;
+  designBrief?:DesignBrief;
   assets?: {id:string;src:string;name:string}[];
   campaign?: CampaignBrief; generation?: { mode:'rules'|'model'; usage?: Record<string,number>; inputCharacters?:number; cached?:boolean }; needsReview?: boolean;
 };

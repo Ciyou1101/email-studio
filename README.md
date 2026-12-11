@@ -8,6 +8,10 @@ This branch builds the private hosted edition, including the website reader back
 
 An internal, multi-brand email design workspace combining curated complete templates, visual editing, and AI assistance. Users start from a strong existing design, adapt its real source, edit content and layout, and export email HTML and assets.
 
+## Current design workflow
+
+The primary entry now organizes and saves a design brief and preferences. Complete AI design generation is pending model integration; no rule-filled email is delivered through this entry. Manual template editing remains available. See [current workflow and remaining work](docs/en/assistant-workflow.md). This supersedes the earlier brief-filling and promotion-workshop entry descriptions below.
+
 ## Project status
 
 **Brief-first local prototype.** The library and GrapesJS-based editor now run locally. The first batch contains 40 complete source-backed demonstration templates from two MIT-licensed projects, with original HTML preserved separately. Text/image/button styling, section reorder, undo/redo, IndexedDB drafts, saved versions, mobile preview, HTML/ZIP export and project backup/import are implemented. Check [validation/browser-report.json](validation/browser-report.json) for the actually executed Chromium workflow and per-template results.
