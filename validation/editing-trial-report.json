@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-11",
+  "scope": "managed preview; not real inbox certification",
+  "templates": {
+    "cl-06": [
+      "section/content outline",
+      "image URL replacement and undo",
+      "actual canvas section drag and undo",
+      "actual canvas content drag and undo",
+      "one/two column conversion retaining image IDs",
+      "375 px frame with vertically stacked 360 px columns and no body overflow",
+      "button insertion",
+      "actual HTML download inspected"
+    ],
+    "cl-14": [
+      "17-section import",
+      "image URL replacement",
+      "one-column conversion and undo"
+    ],
+    "mt-01": [
+      "4-section import",
+      "actual file chooser upload and preview",
+      "replacement applied to existing image",
+      "project image library shown",
+      "actual ZIP download inspected"
+    ]
+  },
+  "unit_checks": 28,
+  "unit_status": "passed",
+  "regressions": [
+    "target-bound image replacement despite selection changes",
+    "deleted target and unsafe URLs do not insert sections",
+    "pre-removal downward/upward move indices",
+    "cross-column content transfer and invalid-target rejection",
+    "Outlook outer table wrappers remain paired with moved sections without duplicate conditional endings"
+  ],
+  "export": {
+    "html_bytes": 65358,
+    "html_sha256": "d76b0c4c3a398d3c16cf5616d27118e16f11210a4a3d1174d013e329273813d7",
+    "images_retained": 9,
+    "editor_ui_leaked": false,
+    "responsive_columns_retained": true,
+    "zip_sha256": "f69607b320f61d883342038e5f77bfc46339e99e818e0c1650921ee38ebde59e",
+    "zip_assets": 2,
+    "uploaded_project_assets": 1,
+    "embedded_images_extracted": true
+  },
+  "ui_languages": [
+    "zh-CN",
+    "en"
+  ],
+  "legacy_draft_policy": "original structure retained; new trials use editorVersion 2",
+  "limitations": [
+    "native desktop file-drop UI not separately exercised",
+    "background replacement not browser-exercised in these three foreground-image templates",
+    "not every new operation repeated on all three templates",
+    "not expanded to all 40 templates",
+    "no actual inbox tests",
+    "no shared asset hosting or live model authorization"
+  ],
+  "final_export_conditional_syntax": {
+    "duplicate_endings": 0,
+    "sha256": "5d97c80f9ca9a5e5091036722de5cca1c2b478418d8064dddcd4aace3453b1fd",
+    "images": 9
+  }
+}

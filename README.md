@@ -81,3 +81,7 @@ The existing [emailhtml_helper](https://github.com/Ciyou1101/emailhtml_helper) r
 The initial product is for internal use. Public registration, campaign sending, and analytics are later scope. The current editing trial uses GrapesJS; see [implementation notes](docs/en/implementation-notes.md). Third-party source, image, font, and editor licenses must be checked separately; repository visibility does not establish reuse rights.
 
 Maintain matching English and Chinese user/developer documentation when changing behavior. Documentation records plans separately from implemented and verified behavior.
+
+## Enhanced editing trial
+
+Three source-backed designs now have semantic sections/content, canvas drag handles, a target-bound image replacement dialog and responsive layout conversion. Open **Try the improved editor** in the gallery. [Instructions and boundaries](docs/en/editor-trial.md).

@@ -53,7 +53,7 @@ try{
   await record('image replacement and width edit persist while editing another element',async()=>{
     const logo=canvas.getByRole('img',{name:'Sample brand mark',exact:true}).first();await logo.click();
     await page.getByRole('textbox',{name:'替代文字',exact:true}).fill('Internal team logo');
-    await page.getByRole('textbox',{name:'图片地址',exact:true}).fill('/assets/detail.png');await page.getByRole('textbox',{name:'替代文字',exact:true}).focus();
+    await page.getByRole('button',{name:'替换图片',exact:true}).last().click();await page.getByRole('textbox',{name:'替换图片链接',exact:true}).fill('/assets/detail.png');await page.getByRole('button',{name:'确认替换',exact:true}).click();
     await page.getByRole('button',{name:'样式',exact:true}).click();
     await page.getByRole('textbox',{name:'宽度',exact:true}).fill('77px');
     await page.getByRole('button',{name:'内容',exact:true}).click();

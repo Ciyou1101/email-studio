@@ -14,6 +14,8 @@ export type Draft = {
   id: string; title: string; templateId: string; updatedAt: string; revision: number;
   data: ProjectData; headComments: string[]; subject: string; preheader: string; outputLanguage: string;
   snapshots: Snapshot[];
+  editorVersion?:number;
+  assets?: {id:string;src:string;name:string}[];
   campaign?: CampaignBrief; generation?: { mode:'rules'|'model'; usage?: Record<string,number>; inputCharacters?:number; cached?:boolean }; needsReview?: boolean;
 };
 export type CampaignBrief = {brand:string;website:string;description:string;purpose:string;facts:string;action:string;ctaUrl:string;language:string;accent:string;logo:string;hero:string};
